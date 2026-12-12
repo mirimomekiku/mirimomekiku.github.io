@@ -37,7 +37,7 @@ export function ExperienceLedger() {
                   <p className="exp-when">
                     {e.period}
                     {isCurrent(e.period) && <span className="exp-now">Current</span>}
-                    <span className="exp-len">{duration(monthsIn(e.period))}</span>
+                    <span className="exp-len">{duration(e.months ?? monthsIn(e.period))}</span>
                   </p>
                   <h3>{title}</h3>
                   {org && <p className="exp-org">{org}</p>}
