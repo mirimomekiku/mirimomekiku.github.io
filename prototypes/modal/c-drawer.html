@@ -1,9 +1,0 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modal C · Side drawer</title><link rel="stylesheet" href="modal.css">
-<style>
-.scrim { place-items: stretch end; } .panel { width: min(560px, 100vw); height: 100vh; overflow: auto; border-left: 1px solid var(--edge); border-radius: 40px 0 0 40px / 34px 0 0 34px; animation: slide .5s cubic-bezier(.22,1,.36,1) both; } @keyframes slide { from { transform: translateX(60px); opacity: 0; } }
-.head { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 14px; padding: 18px 76px 14px 28px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-.head .name { font-size: 40px; flex: 1; } .head .cta { padding: 6px 16px; font-size: 19px; }
-.inner { display: grid; gap: 22px; padding: 22px 28px 40px; } .stack { display: grid; gap: 14px; } .stack figure { margin: 0; overflow: hidden; border-radius: 26px 12px 24px 14px; border: 1px solid var(--edge); } .stack img { display: block; width: 100%; height: auto; }
-.cap { font-size: 11px; color: var(--muted); margin-top: -6px; }
-</style></head><body><script src="data.js"></script><script src="../experience/base.js"></script><script src="modal.js"></script>
-<script>Modal(p => `<article class="panel"><div class="head"><div style="flex:1"><span class="meta">${p.group||"Work"} · ${p.devices}</span><h2 class="name">${esc(p.title)}</h2></div>${visit(p)}<button class="x" aria-label="Close">×</button></div><div class="inner"><p class="desc">${esc(p.description)}</p><div class="chips">${chips(p)}</div>${hl(p)}<div class="stack">${p.images.map((u,n)=>`<figure><img src="${u}" alt=""></figure><span class="cap">Screen ${n+1} of ${p.images.length}</span>`).join("")}</div></div></article>`);</script></body></html>
