@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stack A · Shelves</title><link rel="stylesheet" href="stack.css">
+<style>
+.shelf { margin-bottom:30px; } .shelf h2 { display:flex; align-items:baseline; gap:12px; font:400 34px/1 var(--display); margin-bottom:10px; } .shelf h2 span { font:12px var(--mono); color:var(--muted); }
+.row { display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:16px; padding:20px 22px 0; } .case { display:grid; justify-items:center; gap:10px; padding-bottom:16px; text-align:center; transition:translate .15s steps(2); } .case:hover { translate:0 -5px; } .case:hover .ico { --c:var(--brand); }
+.plank { height:12px; position:relative; margin:0 6px; } .plank::before,.plank::after { content:""; position:absolute; left:0; right:0; top:4px; border-top:2px solid var(--edge); filter:url(#sbar-a); } .plank::after { filter:url(#sbar-b); top:6px; opacity:.6; }
+.ai .case .ico { --c:var(--brand-ink); --s:52px; } .ai .blob { padding-bottom:6px; } .ai h2 { color:var(--brand-ink); }
+</style></head><body><div class="wrap">
+<div class="top"><a href="index.html">← All layouts</a><button data-theme-toggle>Light / dark</button></div>
+<h1 class="title">Stack</h1><p class="sub">A · Shelves. Every group sits on its own shelf, each tool like a game case with its name underneath. AI stack gets the top shelf.</p>
+<div id="shelves"></div></div>
+<script src="data.js"></script><script src="../experience/base.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{ const sh=(label,items,cls)=>`<section class="shelf ${cls||""}"><h2>${label}<span>(${String(items.length).padStart(2,"0")})</span></h2><div class="blob"><div class="row">${items.map(t=>`<div class="case"><span class="ico" style="--m:url(${t.icon})"></span><span class="nm">${t.name}</span></div>`).join("")}</div><div class="plank"></div></div></section>`;
+document.getElementById("shelves").innerHTML=sh("AI stack",STACK.ai,"ai")+STACK.groups.map(g=>sh(g.label,g.items)).join(""); });</script></body></html>

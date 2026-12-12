@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing D · Parallax</title><link rel="stylesheet" href="landing.css">
+<style>
+#hero { place-items: center; align-content: center; overflow: hidden; }
+.letters { display: flex; flex-wrap: wrap; justify-content: center; max-width: 92vw; font: 400 clamp(56px, 12vw, 190px)/.95 var(--display); color: var(--ink); } .letters span { display: inline-block; transition: transform 1.4s cubic-bezier(.22,1,.36,1), opacity 1s; will-change: transform; }
+.tag { margin-top: 10px; font-size: clamp(13px, 1.3vw, 18px); color: var(--muted); opacity: 0; animation: fi 1s 1.6s forwards; } @keyframes fi { to { opacity: 1; } }
+.fl { position: fixed; image-rendering: pixelated; will-change: transform; } .fl svg { display: block; }
+.star { position: fixed; width: 4px; height: 4px; background: var(--brand-ink); animation: tw 2.2s steps(2) infinite; opacity: .7; } @keyframes tw { 50% { opacity: .1; } }
+.hint { position: fixed; bottom: 9vh; left: 50%; translate: -50% 0; font: 26px var(--display); color: var(--brand-ink); animation: hb 1.4s steps(4) infinite; } @keyframes hb { 50% { transform: translateY(8px); } }
+</style></head><body><div id="hero"><div id="fl"></div><div><h1 class="letters" id="ls"></h1><p class="tag">software developer · flutter · web · cagayan de oro</p></div><p class="hint">scroll ↓</p></div>
+<script src="../modal/data.js"></script><script src="engine.js"></script><script>
+const name="mirimomekiku", ls=document.getElementById("ls"), R=(a)=>(Math.random()-.5)*a; const sp=[]; 
+name.split("").forEach((c,i)=>{ const s=document.createElement("span"); s.textContent=c; const o={x:R(900),y:R(700),r:R(120)}; sp.push(o); s.style.transform="translate("+o.x+"px,"+o.y+"px) rotate("+o.r+"deg)"; s.style.opacity=0; ls.append(s); setTimeout(()=>{ s.style.transform="none"; s.style.opacity=1; },300+i*90); });
+const px=(c,rows)=>{ const w=rows[0].length; let r=""; rows.forEach((row,y)=>[...row].forEach((ch,x)=>{ if(ch==="#") r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'; })); return '<svg viewBox="0 0 '+w+' '+rows.length+'" width="'+(w*6)+'" fill="'+c+'">'+r+"</svg>"; };
+const cloud=["..####....","#######.#.","#########.",".########."], heart=[".##.##.","#######","#######",".#####.","..###..","...#..."], star=["..#..",".###.","#####",".###.","..#.."];
+const items=[]; const fl=document.getElementById("fl");
+[[cloud,"var(--brand)",12,16,.25],[cloud,"var(--brand)",72,10,.4],[cloud,"var(--brand-ink)",84,70,.6],[cloud,"var(--brand)",6,72,.35],[heart,"var(--brand-ink)",22,40,.8],[star,"var(--brand)",78,36,.7],[star,"var(--brand-ink)",30,80,.5],[heart,"var(--brand)",60,84,.9]].forEach(([sh,c,x,y,d])=>{ const e=document.createElement("div"); e.className="fl"; e.style.cssText="left:"+x+"vw;top:"+y+"vh"; e.innerHTML=px(c,sh); fl.append(e); items.push([e,d]); });
+for(let i=0;i<34;i++){ const s=document.createElement("i"); s.className="star"; s.style.cssText="left:"+(Math.random()*100)+"vw;top:"+(Math.random()*100)+"vh;animation-delay:-"+(Math.random()*3)+"s"; fl.append(s); }
+Landing.scaffold("m-fan"); Landing.init({reveal:"part", onProgress(s){ items.forEach(([e,d],i)=>e.style.transform="translate("+(Math.sin(i)*s.p*160*d)+"px,"+(-s.p*300*d)+"px)"); [...ls.children].forEach((e,i)=>{ if(s.c>0.02&&e.style.opacity==="1"){ e.style.transitionDuration=".1s"; e.style.transform="translate("+sp[i].x*s.c*.6+"px,"+sp[i].y*s.c*.6+"px) rotate("+sp[i].r*s.c+"deg)"; } else if(s.c<=0.02&&e.style.opacity==="1"){ e.style.transform="none"; } }); }});</script></body></html>

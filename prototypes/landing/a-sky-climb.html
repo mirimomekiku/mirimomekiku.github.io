@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landing A · Sky climb</title><link rel="stylesheet" href="landing.css">
+<style>
+#hero { place-items: center; text-align: center; align-content: center; gap: 14px; }
+.lbl { font-size: 13px; color: var(--muted); letter-spacing: .2em; animation: fadeUp 1s .2s both; }
+.big { display: flex; font: 400 clamp(64px, 13vw, 210px)/.9 var(--display); color: var(--ink); } .big span { display: inline-block; animation: bounce .8s cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 70ms + .4s); }
+@keyframes bounce { from { opacity: 0; transform: translateY(-120px) scale(.6); } } @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } }
+.tw { font-size: clamp(14px, 1.4vw, 20px); color: var(--muted); min-height: 1.6em; } .tw::after { content: "▌"; color: var(--brand-ink); animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.cue { margin-top: 22px; padding: 8px 22px; font: 24px var(--display); color: var(--brand-ink); border: 1px solid var(--edge); border-radius: 22px 12px 20px 12px; animation: cue 1.4s steps(4) infinite, fadeUp 1s 1.8s both; } @keyframes cue { 50% { transform: translateY(8px); } }
+.sun { position: fixed; right: 9vw; top: 16vh; width: 110px; height: 110px; background: #ffe08a; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); box-shadow: 0 0 0 14px rgb(255 224 138 / .25); animation: sunspin 6s steps(8) infinite, fadeUp 1s .6s both; }
+:root[data-theme="dark"] .sun { background: #ffb3c6; } @keyframes sunspin { 50% { scale: 1.06; } }
+.bird { position: fixed; left: -60px; width: 28px; height: 10px; border-top: 4px solid var(--ink); border-radius: 50% 50% 0 0; animation: fly linear infinite; opacity: .6; } .bird::after { content: ""; position: absolute; left: 14px; top: -4px; width: 14px; height: 6px; border-top: 4px solid var(--ink); border-radius: 50% 50% 0 0; }
+@keyframes fly { to { transform: translateX(calc(100vw + 120px)) translateY(-30px); } }
+</style></head><body><div id="hero"><span class="sun"></span><i class="bird" style="top:30vh;animation-duration:19s"></i><i class="bird" style="top:42vh;animation-duration:26s;animation-delay:-9s"></i><i class="bird" style="top:24vh;animation-duration:22s;animation-delay:-14s"></i>
+<h1 class="big" id="nm"></h1><p class="tw" id="tw"></p><div style="display:grid;justify-items:center"><span class="cue">scroll ↓</span></div></div>
+<script src="../modal/data.js"></script><script src="engine.js"></script><script>
+document.getElementById("nm").innerHTML = "mirimomekiku".split("").map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join("");
+const L="software developer · cagayan de oro", tw=document.getElementById("tw"); let k=0; setTimeout(function t(){ tw.textContent=L.slice(0,++k); if(k<L.length) setTimeout(t,45); },1600);
+Landing.scaffold("m-rise"); Landing.init({reveal:"lift"});</script></body></html>

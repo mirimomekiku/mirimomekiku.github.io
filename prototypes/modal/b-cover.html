@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modal B · Cover story</title><link rel="stylesheet" href="modal.css">
+<style>
+.panel { width: min(980px, 94vw); max-height: 92vh; overflow: auto; border-radius: 40px 26px 42px 28px / 28px 40px 26px 42px; border: 1px solid var(--edge); }
+.cover { position: relative; aspect-ratio: 16 / 7; overflow: hidden; } .cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, var(--bg)); }
+.cover .t { position: absolute; z-index: 2; left: 40px; bottom: 6px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 36px; padding: 10px 40px 36px; }
+.side { display: grid; gap: 14px; align-content: start; padding: 22px 24px; } .side dt { font-size: 11px; color: var(--muted); } .side dd { margin: 0 0 8px; }
+.gal { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; } .gal div { aspect-ratio: 4/3; overflow: hidden; border-radius: 22px 10px 20px 12px; border: 1px solid var(--edge); }
+@media (max-width: 760px) { .body { grid-template-columns: 1fr; padding: 10px 20px 28px; } .cover .t { left: 20px; } }
+</style></head><body><script src="data.js"></script><script src="../experience/base.js"></script><script src="modal.js"></script>
+<script>Modal(p => `<article class="panel"><button class="x" aria-label="Close">×</button><div class="cover"><img class="shot" src="${p.images[0]}" alt=""><div class="t"><span class="meta">${p.group||"Work"} · ${p.devices}</span><h2 class="name">${esc(p.title)}</h2></div></div><div class="body"><div style="display:grid;gap:16px;align-content:start"><p class="desc" style="font-size:16px">${esc(p.description)}</p>${hl(p)}</div><aside class="side blob"><dl style="margin:0"><dt>Year</dt><dd>${p.year||"Live"}</dd><dt>Platforms</dt><dd>${esc(p.devices)}</dd><dt>Stack</dt><dd class="chips">${chips(p)}</dd></dl>${visit(p)}</aside><div class="gal">${p.images.slice(1).map(u=>`<div><img class="shot" src="${u}" alt=""></div>`).join("")}</div></div></article>`);</script></body></html>

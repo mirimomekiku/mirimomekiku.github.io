@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stack E · Orbits</title><link rel="stylesheet" href="stack.css">
+<style>
+.stage { position:relative; width:min(100%,760px); aspect-ratio:1; margin:10px auto 0; } .ring { position:absolute; inset:var(--i); border:1px dashed var(--edge); border-radius:50%; } .core { position:absolute; left:50%; top:50%; width:150px; height:150px; margin:-75px 0 0 -75px; display:grid; place-items:center; text-align:center; font:400 34px/1 var(--display); }
+.core small { display:block; font:12px var(--mono); color:var(--muted); margin-top:6px; } .dot { position:absolute; width:56px; height:56px; margin:-28px 0 0 -28px; display:grid; place-items:center; border-radius:50%; background:var(--bg); border:1px solid var(--edge); transition:scale .15s steps(2); } .dot:hover { scale:1.25; z-index:3; background:var(--brand-deep); } .dot:hover .ico { --c:#fff; } .dot .ico { --s:30px; }
+.dot .tip { position:absolute; bottom:calc(100% + 6px); left:50%; translate:-50% 0; white-space:nowrap; font:12px var(--mono); background:var(--ink); color:var(--bg); padding:2px 8px; border-radius:8px; opacity:0; pointer-events:none; } .dot:hover .tip { opacity:1; }
+.ai-dot .ico { --c:var(--brand-ink); } .legend { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 22px; margin-top:26px; font-size:13px; color:var(--muted); } .legend b { font:400 20px var(--display); color:var(--brand-ink); }
+@media (max-width:640px) { .dot { width:40px; height:40px; margin:-20px 0 0 -20px; } .dot .ico { --s:22px; } .core { width:90px; height:90px; margin:-45px 0 0 -45px; font-size:24px; } }
+</style></head><body><div class="wrap">
+<div class="top"><a href="index.html">← All layouts</a><button data-theme-toggle>Light / dark</button></div>
+<h1 class="title">Stack</h1><p class="sub">E · Orbits. Concentric rings around the core: AI stack on the inside, then mobile, web, backend, data and tools moving outward. Hover a dot for its name.</p>
+<div class="stage" id="stage"></div><div class="legend" id="legend"></div></div>
+<script src="data.js"></script><script src="../experience/base.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{ const rings=[{label:"AI stack",items:STACK.ai,ai:1},...STACK.groups]; const n=rings.length, st=document.getElementById("stage"); let html=`<div class="core blob"><span>Me<small>stack</small></span></div>`;
+rings.forEach((r,ri)=>{ const rad=19+ri*(28/(n-1)); /* % of the stage, kept inside the frame */ html+=`<div class="ring" style="--i:${(50-rad)}%"></div>`; r.items.forEach((t,ti)=>{ const a=(ti/r.items.length)*Math.PI*2 - Math.PI/2 + ri*0.45; const x=50+Math.cos(a)*rad, y=50+Math.sin(a)*rad; html+=`<div class="dot ${r.ai?"ai-dot":""}" style="left:${x}%;top:${y}%" title="${t.name}"><span class="ico" style="--m:url(${t.icon})"></span><span class="tip">${t.name}</span></div>`; }); });
+st.innerHTML=html; document.getElementById("legend").innerHTML=rings.map((r,i)=>`<span><b>${i+1}</b> ${r.label}</span>`).join(""); });</script></body></html>

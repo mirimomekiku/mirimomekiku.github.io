@@ -12,6 +12,7 @@ dist
 dist-ssr
 playwright-report
 test-results
+lunar-logo-sheet.html
 *.local
 
 # Editor directories and files

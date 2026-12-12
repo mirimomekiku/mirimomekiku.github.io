@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Modal A · Split</title><link rel="stylesheet" href="modal.css">
+<style>
+.panel { width: min(1180px, 94vw); height: min(720px, 90vh); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); overflow: hidden; border-radius: 40px 26px 42px 28px / 28px 40px 26px 42px; border: 1px solid var(--edge); }
+.stage { position: relative; background: color-mix(in srgb, var(--surface) 70%, transparent); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; padding: 18px; }
+.stage .big { overflow: hidden; border-radius: 26px 12px 24px 14px; border: 1px solid var(--edge); background: var(--bg); } .stage .big { position: relative; min-height: 0; } .stage .big img { position: absolute; inset: 0; }
+.info { display: flex; flex-direction: column; gap: 16px; padding: 40px 36px 28px; overflow: auto; } .info .cta { margin-top: auto; align-self: flex-start; }
+@media (max-width: 860px) { .panel { grid-template-columns: 1fr; grid-template-rows: 42% 1fr; height: 94vh; } }
+</style></head><body><script src="data.js"></script><script src="../experience/base.js"></script><script src="modal.js"></script>
+<script>Modal(p => `<article class="panel"><button class="x" aria-label="Close">×</button><div class="stage"><div class="big"><img class="shot" id="big" src="${p.images[0]}" alt=""></div><div class="thumbs">${p.images.map((u,n)=>`<button aria-current="${n===0}" data-n="${n}"><img src="${u}" alt=""></button>`).join("")}</div></div><div class="info"><span class="meta">${p.group||"Work"} · ${p.devices}${p.year?" · "+p.year:""}</span><h2 class="name">${esc(p.title)}</h2><p class="desc">${esc(p.description)}</p>${hl(p)}<div class="chips">${chips(p)}</div>${visit(p)}</div></article>`,
+ (r,p)=>r.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{r.querySelector("#big").src=p.images[b.dataset.n];r.querySelectorAll(".thumbs button").forEach(x=>x.setAttribute("aria-current",x===b));}));</script></body></html>

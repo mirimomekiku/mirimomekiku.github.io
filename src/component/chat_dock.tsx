@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, X } from "lucide-react";
 import { answer, type Action } from "../lib/assistant";
 
 interface Message {
@@ -9,17 +8,7 @@ interface Message {
   actions?: Action[];
 }
 
-const sections = [
-  { id: "work", label: "see my work" },
-  { id: "experience", label: "experience" },
-  { id: "art", label: "art" },
-  { id: "contact", label: "wanna chat?" },
-];
-const questions = ["who are you?", "what's your stack?", "how do you ship?"];
-const links = [
-  { label: "linkedin", href: "https://www.linkedin.com/in/jhon-lloyd-viernes/" },
-  { label: "github", href: "https://github.com/mirimomekiku" },
-];
+const questions = ["who are you?", "what's your stack?", "what AI tools?", "what time is it there?"];
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,9 +26,7 @@ function Typewriter({ text, onDone }: { text: string; onDone: () => void }) {
   return <>{text.slice(0, n)}</>;
 }
 
-export function ChatDock() {
-  const [active, setActive] = useState("");
-  const [hidden, setHidden] = useState(false);
+export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolean) => void }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -51,28 +38,11 @@ export function ChatDock() {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    ["hero", ...sections.map((s) => s.id)].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
-
-  /* slide the dock away while the contact section is on screen */
-  useEffect(() => {
-    const contact = document.getElementById("contact");
-    if (!contact) return;
-    const io = new IntersectionObserver(([e]) => setHidden(e.isIntersecting), {
-      rootMargin: "0px 0px -35% 0px",
-    });
-    io.observe(contact);
-    return () => io.disconnect();
-  }, []);
+    if (!open) return;
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [open]);
 
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight, behavior: "smooth" });
@@ -100,7 +70,10 @@ export function ChatDock() {
     sendRef.current = send;
   });
   useEffect(() => {
-    const ask = (e: Event) => sendRef.current((e as CustomEvent<string>).detail);
+    const ask = (e: Event) => {
+      setOpen(true);
+      sendRef.current((e as CustomEvent<string>).detail);
+    };
     window.addEventListener("portfolio:ask", ask);
     return () => window.removeEventListener("portfolio:ask", ask);
   }, []);
@@ -110,19 +83,13 @@ export function ChatDock() {
     send(input);
   }
 
-  const open = messages.length > 0;
-
   return (
-    <section
-      className={`chatdock${hidden ? " is-hidden" : ""}`}
-      aria-label="Ask mirimomekiku"
-      aria-hidden={hidden}
-      inert={hidden}
-    >
+    <>
       {open && (
-        <div className="chat-panel">
-          <div className="chat-head">
-            <span>tiny bot · answers come from this page</span>
+        <section id="chatwin" className="chatwin" aria-label="Ask mirimomekiku">
+          <header className="term-bar">
+            <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
+            <strong>tinybot@mirimomekiku:~</strong>
             <button
               onClick={() => {
                 clearTimeout(timer.current);
@@ -131,86 +98,79 @@ export function ChatDock() {
                 setTypingId(null);
               }}
               aria-label="Clear conversation"
+              title="clear"
             >
-              <X size={14} />
+              clear
             </button>
-          </div>
+          </header>
+
           <div className="chat-log" ref={log} role="log" aria-live="polite" data-lenis-prevent>
             {messages.map((m) => (
               <div key={m.id} className={`msg ${m.role}`}>
-                <p>
-                  {m.role === "bot" && m.id === typingId ? (
-                    <Typewriter text={m.text} onDone={() => setTypingId(null)} />
-                  ) : (
-                    m.text
+                {m.role === "bot" && <span className="ps" aria-hidden="true">tinybot&gt;</span>}
+                <div className="msg-main">
+                  <p>
+                    {m.role === "bot" && m.id === typingId ? (
+                      <Typewriter text={m.text} onDone={() => setTypingId(null)} />
+                    ) : (
+                      m.text
+                    )}
+                  </p>
+                  {m.actions && m.id !== typingId && (
+                    <div className="msg-actions">
+                      {m.actions.map((a) => (
+                        <a
+                          key={a.label}
+                          href={a.href}
+                          {...(a.href.startsWith("http")
+                            ? { target: "_blank", rel: "noreferrer" }
+                            : {})}
+                        >
+                          [{a.label}]
+                        </a>
+                      ))}
+                    </div>
                   )}
-                </p>
-                {m.actions && m.id !== typingId && (
-                  <div className="msg-actions">
-                    {m.actions.map((a) => (
-                      <a
-                        key={a.label}
-                        href={a.href}
-                        {...(a.href.startsWith("http")
-                          ? { target: "_blank", rel: "noreferrer" }
-                          : {})}
-                      >
-                        {a.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
+                </div>
               </div>
             ))}
             {thinking && (
               <div className="msg bot" aria-label="Typing">
-                <p className="dots-typing">
-                  <i /><i /><i />
-                </p>
+                <span className="ps" aria-hidden="true">tinybot&gt;</span>
+                <div className="msg-main">
+                  <p className="dots-typing"><i /><i /><i /></p>
+                </div>
               </div>
             )}
           </div>
-        </div>
+
+          <div className="chat-suggest">
+            <span aria-hidden="true">try:</span>
+            {questions.map((q) => (
+              <button key={q} onClick={() => send(q)}>
+                [{q}]
+              </button>
+            ))}
+          </div>
+
+          <form className="chat-input" onSubmit={submit}>
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="ask anything"
+              aria-label="Ask a question"
+              maxLength={200}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="send"
+              autoFocus
+            />
+            <button type="submit" aria-label="Send" disabled={!input.trim() || thinking || typingId !== null}>
+              ↵
+            </button>
+          </form>
+        </section>
       )}
-
-      <div className="chat-chips">
-        {sections.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            className="chip"
-            aria-current={active === s.id ? "true" : undefined}
-          >
-            {s.label} <span aria-hidden="true">{s.id === "contact" ? "↓" : "↓"}</span>
-          </a>
-        ))}
-        {questions.map((q) => (
-          <button key={q} className="chip" onClick={() => send(q)}>
-            {q}
-          </button>
-        ))}
-        {links.map((l) => (
-          <a key={l.label} className="chip" href={l.href} target="_blank" rel="noreferrer">
-            {l.label} <span aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-
-      <form className="chat-input" onSubmit={submit}>
-        <span className="prompt" aria-hidden="true">&gt;_</span>
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="ask mirimomekiku anything…"
-          aria-label="Ask a question"
-          maxLength={200}
-          autoComplete="off"
-          enterKeyHint="send"
-        />
-        <button type="submit" aria-label="Send" disabled={!input.trim() || thinking || typingId !== null}>
-          <ArrowRight size={18} />
-        </button>
-      </form>
-    </section>
+    </>
   );
 }

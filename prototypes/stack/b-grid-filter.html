@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stack B · Index grid</title><link rel="stylesheet" href="stack.css">
+<style>
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; } .filters button { font:20px var(--display); padding:6px 16px; border:1px solid var(--edge); background:none; color:var(--muted); cursor:pointer; border-radius:16px 10px 14px 10px; } .filters button[aria-pressed="true"] { background:var(--brand-deep); color:#fff; border-color:transparent; } :root[data-theme="dark"] .filters button[aria-pressed="true"] { background:var(--brand); color:#240d18; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; } .cell { position:relative; padding:16px 14px 14px; display:grid; gap:12px; justify-items:start; transition:opacity .2s; } .cell.dim { opacity:.2; }
+.cell .n { position:absolute; top:10px; right:14px; font:12px var(--mono); color:var(--muted); } .cell .ico { --s:40px; } .cell strong { font:400 24px/1 var(--display); } .cell small { color:var(--brand-ink); font-size:11px; display:block; margin-top:2px; }
+.cell.ai .ico { --c:var(--brand-ink); } .cell.ai { background:color-mix(in srgb,var(--hot) 22%,transparent); }
+</style></head><body><div class="wrap">
+<div class="top"><a href="index.html">← All layouts</a><button data-theme-toggle>Light / dark</button></div>
+<h1 class="title">Stack</h1><p class="sub">B · Index grid. One uniform grid like a periodic table: numbered cells, group tag under each name, and filter chips that dim everything else.</p>
+<div class="filters" id="f"></div><div class="grid" id="g"></div></div>
+<script src="data.js"></script><script src="../experience/base.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>{ const all=[...STACK.ai.map(t=>({...t,g:"AI stack",ai:1})),...STACK.groups.flatMap(g=>g.items.map(t=>({...t,g:g.label})))]; let cur="All"; const names=["All","AI stack",...STACK.groups.map(g=>g.label)];
+function draw(){ document.getElementById("f").innerHTML=names.map(n=>`<button aria-pressed="${n===cur}">${n}</button>`).join(""); document.querySelectorAll("#f button").forEach((b,i)=>b.onclick=()=>{cur=names[i];draw()});
+ document.getElementById("g").innerHTML=all.map((t,i)=>`<div class="cell blob ${t.ai?"ai":""} ${cur!=="All"&&cur!==t.g?"dim":""}"><span class="n">${String(i+1).padStart(2,"0")}</span><span class="ico" style="--m:url(${t.icon})"></span><div><strong>${t.name}</strong><small>${t.g}</small></div></div>`).join(""); } draw(); });</script></body></html>
