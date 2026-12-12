@@ -174,8 +174,12 @@ test("checkpoint is pinned first on work and the brand tab opens bundled boards"
   await expect(page.locator(".cp-feature")).toHaveCount(0);
   const pinned = await page.locator("#work .featured h3").allTextContents();
   expect(pinned.map((t) => t.trim())).toContain("Checkpoint");
-  const firstCard = await page.locator("#work .wall-col").first().locator(".card h3").first().textContent();
-  expect(firstCard?.trim()).toBe("Checkpoint");
+  /* desktop splits work | personal; Checkpoint leads the personal column */
+  await expect(page.locator(".split-col")).toHaveCount(2);
+  const firstPersonal = await page.locator(".split-col.personal .card h3").first().textContent();
+  expect(firstPersonal?.trim()).toBe("Checkpoint");
+  await expect(page.locator(".split-col.personal .card")).toHaveCount(4);
+  await expect(page.locator(".split-col:not(.personal) .card")).toHaveCount(11);
   await page.keyboard.press("4");
   await expect(page.locator("#brand")).toBeVisible();
   await expect(page.getByRole("tab", { name: /Checkpoint/ }).first()).toHaveAttribute("aria-selected", "true");
@@ -207,4 +211,18 @@ test("brand tab is hidden on mobile and a #brand link falls back to work", async
   await expect(page.getByRole("button", { name: "Brand", exact: true })).toHaveCount(0);
   await expect(page.locator("#brand")).toBeHidden();
   await expect(page.locator("#work")).toBeVisible();
+});
+
+test("on phones work stacks and personal is a 2x2 grid; the split is hidden", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".split")).toHaveCount(0);
+  const cards = page.locator(".personal-grid .card");
+  await expect(cards).toHaveCount(4);
+  /* cards are slightly tilted, so compare which half of the screen each centre sits in */
+  const centres = await cards.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.x + r.width / 2; }));
+  expect(centres.filter((x) => x < 195)).toHaveLength(2);
+  expect(centres.filter((x) => x >= 195)).toHaveLength(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

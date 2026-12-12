@@ -1552,15 +1552,19 @@ h1, h2, h3 { text-shadow: 0 0 22px var(--glow-h); }
 .hero h1, .display, .landing-name, .pd.sheet h2 { text-shadow: none; filter: url(#ps1-warp) url(#px) drop-shadow(0 0 12px var(--glow-h)); }
 @media (prefers-reduced-motion: reduce) { .hero h1, .display, .landing-name, .pd.sheet h2 { filter: drop-shadow(0 0 12px var(--glow-h)); } }
 
-/* phones: the pinned projects as a compact 2x2 grid */
-.pinned-grid { display: none; }
+/* work | personal split on desktop; on phones, personal becomes a compact 2x2 grid */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 64px); align-items: start; padding-top: 12px; }
+.split-col h2 { margin-bottom: clamp(24px, 3vw, 40px); font-size: clamp(34px, 4vw, 56px); }
+.split-list { display: flex; flex-direction: column; gap: 48px; }
+.split-col.personal { padding-top: 40px; }
+.personal-grid { display: none; }
 @media (max-width: 760px) {
-  .pinned-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; padding: 14px 0 32px; }
-  .pinned-grid .card { --blob: 28px 16px 30px 18px / 18px 30px 16px 28px; }
-  .shell .pinned-grid .card .card-media { aspect-ratio: 1 / 1; }
-  .shell .pinned-grid .card .card-body { padding: 10px 12px 14px; gap: 2px; }
-  .shell .pinned-grid .card .card-body h3 { font-size: 20px; }
-  .pinned-grid .card .card-desc, .pinned-grid .card .card-impact { display: none; }
-  .pinned-grid .card .card-tags { font-size: 11px; }
-  .pinned-grid .tape { width: 62px; height: 20px; margin-left: -31px; top: -10px; }
+  .personal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; padding: 14px 0 32px; }
+  .personal-grid .card { --blob: 28px 16px 30px 18px / 18px 30px 16px 28px; }
+  .shell .personal-grid .card .card-media { aspect-ratio: 1 / 1; }
+  .shell .personal-grid .card .card-body { padding: 10px 12px 14px; gap: 2px; }
+  .shell .personal-grid .card .card-body h3 { font-size: 20px; }
+  .personal-grid .card .card-desc, .personal-grid .card .card-impact { display: none; }
+  .personal-grid .card .card-tags { font-size: 11px; }
+  .personal-grid .tape { width: 62px; height: 20px; margin-left: -31px; top: -10px; }
 }

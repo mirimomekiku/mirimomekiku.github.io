@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand, X } from "lucide-react";
 import projects, { type ProjectInterface } from "./types/projects";
 import { ChatDock } from "./component/chat_dock";
@@ -151,8 +151,9 @@ export default function App() {
   }, [lightbox]);
 
   const visible = orderedProjects;
-  /* on phones the pinned projects sit in a 2x2 grid above the single-column wall */
-  const wallList = cols === 1 ? visible.filter((p) => !featured.includes(p.title)) : visible;
+  /* projects with a company are work; the rest are personal. Phones stack them: work, then personal as a 2x2 grid */
+  const workList = visible.filter((p) => p.group);
+  const personalList = visible.filter((p) => !p.group);
   const neighbour = (d: number) =>
     selected ? orderedProjects[(orderedProjects.indexOf(selected) + d + orderedProjects.length) % orderedProjects.length] : null;
 
@@ -222,27 +223,49 @@ export default function App() {
           <div className="frame section-frame">
             <ProofStrip />
             <ExperienceLedger />
-            <div className="section-head cards-head">
-              <h2 id="work-title" className="display">Work</h2>
-            </div>
-            {cols === 1 && (
-              <div className="pinned-grid" role="list" aria-label="Pinned projects">
-                {visible.filter((p) => featured.includes(p.title)).map((p, i) => (
-                  <div role="listitem" key={p.title}>
-                    <ProjectCard project={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setSelected(p)} />
+            {cols === 1 ? (
+              <>
+                <div className="section-head cards-head">
+                  <h2 id="work-title" className="display">Work</h2>
+                </div>
+                <div className="cards wall">
+                  <div className="wall-col">
+                    {workList.map((p, i) => (
+                      <ProjectCard key={p.title} project={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setSelected(p)} />
+                    ))}
                   </div>
-                ))}
-              </div>
-            )}
-            <div className="cards wall">
-              {Array.from({ length: cols }, (_, c) => (
-                <div key={c} className="wall-col" style={{ "--off": `${[0, 96, 44][c] ?? 0}px` } as CSSProperties}>
-                  {wallList.map((p, i) => i % cols === c && (
-                    <ProjectCard key={p.title} project={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setSelected(p)} />
+                </div>
+                <div className="section-head cards-head">
+                  <h2 id="personal-title" className="display">Personal</h2>
+                </div>
+                <div className="personal-grid" role="list" aria-labelledby="personal-title">
+                  {personalList.map((p, i) => (
+                    <div role="listitem" key={p.title}>
+                      <ProjectCard project={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setSelected(p)} />
+                    </div>
                   ))}
                 </div>
-              ))}
-            </div>
+              </>
+            ) : (
+              <div className="split">
+                <div className="split-col">
+                  <h2 id="work-title" className="display">Work</h2>
+                  <div className="split-list">
+                    {workList.map((p, i) => (
+                      <ProjectCard key={p.title} project={p} tilt={TILTS[i % TILTS.length]} onOpen={() => setSelected(p)} />
+                    ))}
+                  </div>
+                </div>
+                <div className="split-col personal">
+                  <h2 id="personal-title" className="display">Personal</h2>
+                  <div className="split-list">
+                    {personalList.map((p, i) => (
+                      <ProjectCard key={p.title} project={p} tilt={TILTS[(i + 3) % TILTS.length]} onOpen={() => setSelected(p)} />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
 
