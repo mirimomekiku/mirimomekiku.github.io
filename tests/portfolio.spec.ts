@@ -179,6 +179,11 @@ test("checkpoint is pinned first on work and the brand tab opens bundled boards"
   const firstPersonal = await page.locator(".split-col.personal .card h3").first().textContent();
   expect(firstPersonal?.trim()).toBe("Checkpoint");
   await expect(page.locator(".split-col.personal .card")).toHaveCount(4);
+  /* each column lays its projects out two across (2x2 for personal) */
+  const xs = await page.locator(".split-col.personal .card").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return r.x + r.width / 2; }));
+  const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+  expect(xs.filter((x) => x < mid)).toHaveLength(2);
+  expect(xs.filter((x) => x >= mid)).toHaveLength(2);
   await expect(page.locator(".split-col:not(.personal) .card")).toHaveCount(11);
   await page.keyboard.press("4");
   await expect(page.locator("#brand")).toBeVisible();

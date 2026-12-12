@@ -1568,3 +1568,12 @@ h1, h2, h3 { text-shadow: 0 0 22px var(--glow-h); }
   .personal-grid .card .card-tags { font-size: 11px; }
   .personal-grid .tape { width: 62px; height: 20px; margin-left: -31px; top: -10px; }
 }
+
+/* desktop: each column (work, personal) lays its projects out two across */
+@media (min-width: 1101px) {
+  .split-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 28px; align-items: start; }
+  .split-list > .card:nth-child(even) { margin-top: 44px; }
+  .shell .split-list .card .card-body h3 { font-size: 24px; }
+  .shell .split-list .card .card-desc { font-size: 13px; }
+  .split-list .tape { width: 80px; height: 24px; margin-left: -40px; top: -12px; }
+}
