@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowUp, Trash2, X } from "lucide-react";
 import { answer, type Action } from "../lib/assistant";
+import { BotIcon } from "./pixel_icons";
 
 interface Message {
   id: number;
@@ -8,7 +10,7 @@ interface Message {
   actions?: Action[];
 }
 
-const questions = ["who are you?", "what's your stack?", "what AI tools?", "what time is it there?"];
+const questions = ["who are you?", "what's your stack?", "what AI tools?", "what's your biggest win?", "what time is it there?", "how can I reach you?"];
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -86,11 +88,15 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
   return (
     <>
       {open && (
-        <section id="chatwin" className="chatwin" aria-label="Ask mirimomekiku">
-          <header className="term-bar">
-            <span className="term-dots" aria-hidden="true"><i /><i /><i /></span>
-            <strong>tinybot@mirimomekiku:~</strong>
+        <section id="chatwin" className="tb blob live" aria-label="Ask mirimomekiku">
+          <header className="tb-head">
+            <span className="tb-avatar" aria-hidden="true"><BotIcon size={26} /></span>
+            <div className="tb-id">
+              <strong>tinybot</strong>
+              <small><i aria-hidden="true" />answers from this page</small>
+            </div>
             <button
+              className="tb-btn"
               onClick={() => {
                 clearTimeout(timer.current);
                 setMessages([]);
@@ -98,16 +104,34 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
                 setTypingId(null);
               }}
               aria-label="Clear conversation"
-              title="clear"
+              title="Clear"
+              disabled={messages.length === 0}
             >
-              clear
+              <Trash2 size={15} aria-hidden="true" />
+            </button>
+            <button className="tb-btn" onClick={() => setOpen(false)} aria-label="Hide tinybot" title="Hide">
+              <X size={16} aria-hidden="true" />
             </button>
           </header>
 
           <div className="chat-log" ref={log} role="log" aria-live="polite" data-lenis-prevent>
+            {messages.length === 0 && (
+              <div className="tb-welcome">
+                <div className="msg bot">
+                  <div className="msg-main">
+                    <p>Hi, I'm tinybot. I only know what's on this page: the work, the stack, the AI tools and how to reach mirimomekiku.</p>
+                  </div>
+                </div>
+                <p className="tb-hint">Try one of these</p>
+                <div className="tb-cards">
+                  {questions.map((q) => (
+                    <button key={q} onClick={() => send(q)}>{q}</button>
+                  ))}
+                </div>
+              </div>
+            )}
             {messages.map((m) => (
               <div key={m.id} className={`msg ${m.role}`}>
-                {m.role === "bot" && <span className="ps" aria-hidden="true">tinybot&gt;</span>}
                 <div className="msg-main">
                   <p>
                     {m.role === "bot" && m.id === typingId ? (
@@ -126,7 +150,7 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
                             ? { target: "_blank", rel: "noreferrer" }
                             : {})}
                         >
-                          [{a.label}]
+                          {a.label}
                         </a>
                       ))}
                     </div>
@@ -136,7 +160,6 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
             ))}
             {thinking && (
               <div className="msg bot" aria-label="Typing">
-                <span className="ps" aria-hidden="true">tinybot&gt;</span>
                 <div className="msg-main">
                   <p className="dots-typing"><i /><i /><i /></p>
                 </div>
@@ -144,20 +167,19 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
             )}
           </div>
 
-          <div className="chat-suggest">
-            <span aria-hidden="true">try:</span>
-            {questions.map((q) => (
-              <button key={q} onClick={() => send(q)}>
-                [{q}]
-              </button>
-            ))}
-          </div>
+          {messages.length > 0 && (
+            <div className="chat-suggest" aria-label="Suggested questions">
+              {questions.map((q) => (
+                <button key={q} onClick={() => send(q)}>{q}</button>
+              ))}
+            </div>
+          )}
 
           <form className="chat-input" onSubmit={submit}>
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="ask anything"
+              placeholder="Ask about the work, stack or time…"
               aria-label="Ask a question"
               maxLength={200}
               autoComplete="off"
@@ -166,7 +188,7 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
               autoFocus
             />
             <button type="submit" aria-label="Send" disabled={!input.trim() || thinking || typingId !== null}>
-              ↵
+              <ArrowUp size={18} aria-hidden="true" />
             </button>
           </form>
         </section>

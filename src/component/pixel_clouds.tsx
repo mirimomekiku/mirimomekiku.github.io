@@ -5,7 +5,7 @@ const ROWS = 42;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const TONES = {
   light: { soft: "rgba(255,255,255,.5)", solid: "rgba(255,255,255,.88)" },
-  dark: { soft: "rgba(255,143,171,.10)", solid: "rgba(255,179,198,.2)" },
+  dark: { soft: "rgba(116,198,157,.12)", solid: "rgba(149,213,178,.22)" },
 };
 
 const hash = (x: number, y: number) => {
@@ -57,7 +57,7 @@ export function PixelClouds({ screen }: { screen: number }) {
     draw(performance.now() / 1000);
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / 14) return; /* chunky frame rate suits the pixels */
+      if (now - last < 1000 / 30) return;
       last = now;
       if (document.documentElement.dataset.busy) return;
       shift += (target.current * 46 - shift) * 0.08;

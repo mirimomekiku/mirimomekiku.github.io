@@ -1,0 +1,687 @@
+<meta charset="utf-8">
+<title>Alitaptap Brand Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Outfit:wght@500;700;800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;700&family=Newsreader:opsz,wght@6..72,400&family=Unbounded:wght@700&family=Manrope:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a living brand board for a teen reading app, used by the founder and the team
+   IDEA a design tool canvas (like Figma): frames on an infinite dotted board, with pencil annotations and construction guides
+   PICTURE the board itself: icon, wordmark and mascot construction sheets, a live 3D mascot and its 2D turnaround, palettes and type
+   COLOUR board in warm paper with night indigo ink, firefly yellow for selection glow; frames use the brand tokens
+   TYPE Architects Daughter for board labels and notes (pencil), brand fonts inside frames
+   LAYOUT laptop: toolbar on top, frames list left, canvas centre, inspector right; phone: toolbar + canvas, panels slide over */
+:root{color-scheme:light dark;--board:light-dark(#efe9dd,#0b0a1c);--dot:light-dark(#cfc6b4,#2a2752);--chrome:light-dark(#fffdf8,#14122c);--ink:light-dark(#16133a,#f4f1ff);--mute:light-dark(#5d5980,#b8b4d8);--line:light-dark(#e4dccb,#2b2858);--sel:#0d99ff;--pencil:light-dark(#4b4858,#cfcbe6);--note:#fff3c4}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--board);color:var(--ink);font:15px/1.5 "Atkinson Hyperlegible Next",system-ui,sans-serif;overflow:hidden}
+.pen{font-family:"Architects Daughter","Comic Sans MS",cursive}
+#app{height:100%;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:230px minmax(0,1fr) 290px;grid-template-areas:"tb tb tb" "lp vp rp"}
+#tb{grid-area:tb;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--chrome);border-bottom:1px solid var(--line);position:relative;z-index:5}
+#tb .brand{display:flex;align-items:center;gap:8px;font:700 16px Outfit,sans-serif;margin-right:6px}
+#tb .brand svg{width:26px;height:26px;border-radius:7px}
+.tbg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.tb{font:600 13px "Atkinson Hyperlegible Next",sans-serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:7px;padding:6px 10px;min-height:34px;cursor:pointer}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--chrome);border-color:var(--ink)}
+.tb:focus-visible,.chip:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+#zl{min-width:52px;text-align:center;font:600 13px "Atkinson Hyperlegible Next",sans-serif;font-variant-numeric:tabular-nums}
+.sp{flex:1}
+#lp,#rp{background:var(--chrome);overflow-y:auto;padding:12px;border-right:1px solid var(--line)}
+#lp{grid-area:lp}
+#rp{grid-area:rp;border-right:0;border-left:1px solid var(--line)}
+.ph{font:700 13px "Atkinson Hyperlegible Next",sans-serif;color:var(--mute);margin:4px 0 8px}
+#fl button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:7px 8px;border-radius:6px;font:15px "Architects Daughter",cursive;cursor:pointer}
+#fl button:hover{background:color-mix(in srgb,var(--sel) 10%,transparent)}
+#fl button.on{background:color-mix(in srgb,var(--sel) 18%,transparent)}
+#vp{grid-area:vp;position:relative;overflow:hidden;touch-action:none;cursor:grab;background-color:var(--board);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px)}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#world.anim{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.frame{position:absolute;background:#fff;color:#16133a;border-radius:4px;box-shadow:0 0 0 1px rgba(22,19,58,.12),0 2px 0 rgba(22,19,58,.06);padding:36px}
+.frame.sel{box-shadow:0 0 0 3px var(--sel)}
+.flab{position:absolute;left:0;top:-40px;font:22px "Architects Daughter",cursive;color:var(--ink);white-space:nowrap}
+.frame.night{background:#16133a;color:#fff8ec}
+.frame.paper{background:#fff8ec}
+.note{position:absolute;background:var(--note);color:#3b3420;padding:14px 16px;font:19px/1.3 "Architects Daughter",cursive;width:260px;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.frame h2{font:800 34px/1.05 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.frame h3{font:700 19px Outfit,sans-serif;margin:18px 0 6px}
+.frame p{margin:0 0 10px;max-width:66ch}
+.lbl{font:17px "Architects Daughter",cursive;color:#4b4858}
+.night .lbl{color:#cfcbe6}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+img.art{width:100%;display:block;border-radius:8px;background:#f3ebdc}
+.wm{font:800 1em Outfit,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.wm .i{position:relative;display:inline-block}
+.wm .dot{position:absolute;left:50%;top:.02em;width:.19em;height:.19em;border-radius:50%;background:#ffd23f;transform:translateX(-50%);box-shadow:0 0 .2em .07em rgba(255,210,63,.75)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.chip{font:600 14px "Atkinson Hyperlegible Next",sans-serif;border:1.5px solid #16133a;background:#fff;color:#16133a;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:#16133a;color:#ffd23f}
+.night .chip{background:transparent;color:#fff8ec;border-color:#fff8ec}
+.night .chip[aria-pressed=true]{background:#ffd23f;color:#16133a;border-color:#ffd23f}
+input[type=range]{accent-color:#16133a;width:220px;height:28px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.steps figure{margin:0}
+.steps figcaption{font:16px "Architects Daughter",cursive;text-align:center;margin-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px;color:inherit;line-height:1.45;font-family:inherit}
+th{text-align:left;border-bottom:2px solid currentColor;padding:6px 8px;font:700 14px Outfit,sans-serif}
+td{border-bottom:1px solid rgba(22,19,58,.14);padding:6px 8px;vertical-align:middle}
+.night td{border-color:rgba(255,248,236,.16)}
+.sw{display:inline-block;width:22px;height:22px;border-radius:5px;vertical-align:middle;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ramp{display:grid;grid-template-columns:110px repeat(11,minmax(0,1fr));gap:4px;align-items:stretch;margin-bottom:8px}
+.ramp .n{font:700 15px Outfit,sans-serif;align-self:center}
+.ramp button{height:64px;border:0;border-radius:6px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;font:600 11px "Atkinson Hyperlegible Next",sans-serif;padding-bottom:4px}
+.ramp button.brand{outline:3px solid #16133a;outline-offset:-3px}
+.aa{font-weight:700;font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.ok{background:#c8f3dc;color:#072c1b}.mid{background:#fff3c4;color:#4d3400}.bad{background:#ffdad5;color:#4e120b}
+.phone{width:250px;height:510px;border-radius:36px;border:9px solid #0b0a1a;background:var(--p-bg);color:var(--p-ink);overflow:hidden;position:relative;font-family:var(--t-ui)}
+.sb{display:flex;justify-content:space-between;font:600 11px system-ui,sans-serif;padding:8px 18px 2px;opacity:.75}
+.scr{padding:10px 16px;display:grid;gap:10px}
+.ttl{font:var(--t-dw) 21px/1.1 var(--t-display);letter-spacing:-.01em}
+.meta{font-size:11px;color:var(--p-mute)}
+.prog{height:6px;border-radius:3px;background:var(--p-alt);overflow:hidden}
+.prog i{display:block;height:100%;width:45%;background:var(--p-ok)}
+.txt{font:400 15px/1.65 var(--t-reader);background:var(--p-reader);color:var(--p-rink);border-radius:10px;padding:8px}
+.hl{background:#ffd23f;color:#16133a;border-radius:4px;padding:0 2px;box-shadow:inset 0 -2px 0 #16133a}
+.up{border-bottom:2px dotted var(--p-streak)}
+.tap{position:absolute;left:12px;right:12px;bottom:68px;background:var(--p-card);color:var(--p-ink);border:1px solid var(--p-line);border-radius:16px;padding:11px 13px;font-size:12.5px;line-height:1.4}
+.tap b{font:var(--t-dw) 17px var(--t-display);display:block}
+.st{display:inline-block;font-size:10.5px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 7px;margin-top:5px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--p-card);display:flex;justify-content:space-around;align-items:center;font-size:11px;border-top:1px solid var(--p-line)}
+.play{width:40px;height:40px;border-radius:50%;background:var(--p-btn);display:grid;place-items:center}
+.play::after{content:"";border-left:12px solid var(--p-btnink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(#ffd23f 0 70%,var(--p-alt) 0);display:grid;place-items:center}
+.ring span{width:66px;height:66px;border-radius:50%;background:var(--p-bg);display:grid;place-items:center;font:var(--t-dw) 15px/1.1 var(--t-display);text-align:center}
+.row{display:flex;gap:10px;align-items:center}
+.stat{background:var(--p-card);border:1px solid var(--p-line);border-radius:14px;padding:9px 11px;flex:1}
+.stat b{font:var(--t-dw) 20px var(--t-display);display:block}
+.stat span{font-size:11px;color:var(--p-mute)}
+.btn{background:var(--p-btn);color:var(--p-btnink);border-radius:14px;padding:12px;text-align:center;font:var(--t-dw) 15px var(--t-display)}
+.big{font:var(--t-dw) 32px/1 var(--t-display)}
+.tcard{border:2px solid #16133a;border-radius:12px;padding:16px;cursor:pointer;background:#fff;text-align:left;color:#16133a;font:inherit}
+.tcard[aria-pressed=true]{background:#16133a;color:#fff8ec;box-shadow:0 0 0 4px #ffd23f}
+.tcard .d{font-size:34px;line-height:1.05;margin:8px 0 6px}
+.tcard .u{font-size:15px}
+.tcard .r{font-size:15px;line-height:1.6;margin-top:6px}
+.tcard small{display:block;font-size:13px;opacity:.8;margin-top:6px}
+.rec{font:15px "Architects Daughter",cursive;background:#ffd23f;color:#16133a;border-radius:6px;padding:0 6px}
+.spec{border:1px dashed #9aa3b5;border-radius:10px;padding:16px}
+.dd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dd div{border-radius:10px;padding:12px;border:2px solid}
+.do{border-color:#2bb673}.dont{border-color:#ff6b57}
+.dd b{display:block;font:700 16px Outfit,sans-serif;margin-bottom:4px}
+ul.t{margin:0;padding-left:20px}
+ul.t li{margin-bottom:5px}
+.crop{width:100%;aspect-ratio:1;border-radius:10px;background-image:url("concepts/alitaptap_mascot.webp");background-size:200% 200%;background-color:#fff8ec}
+#three{width:560px;height:560px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 70%,#fffcf6,#f3ebdc);touch-action:none;cursor:grab}
+.strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.strip figure{margin:0;text-align:center}
+.strip img{width:100%;background:#fff8ec;border-radius:6px;display:block}
+.strip figcaption{font:14px "Architects Daughter",cursive}
+.xp{display:none}
+.local .xp{display:inline-block}
+.ins h4{font:700 18px Outfit,sans-serif;margin:0 0 4px}
+.ins dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:14px}
+.ins dt{color:var(--mute)}
+.ins dd{margin:0;overflow-wrap:anywhere}
+.ins .big-sw{height:90px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);margin-bottom:10px}
+.hint{font-size:13px;color:var(--mute)}
+.hide-grid .g-grid,.hide-circ .g-circ,.hide-anchor .g-anchor{display:none}
+@media(max-width:1000px){#app{grid-template-columns:minmax(0,1fr);grid-template-areas:"tb" "vp"}#lp,#rp{position:absolute;top:var(--tbh,52px);bottom:0;width:min(300px,86vw);z-index:6;box-shadow:0 6px 20px rgba(0,0,0,.2)}#lp{left:0}#rp{right:0}#lp:not(.open),#rp:not(.open){display:none}}
+@media(min-width:1001px){.mob{display:none}}
+@media(prefers-reduced-motion:reduce){#world.anim{transition:none}}
+</style>
+
+<div id="app">
+  <div id="tb">
+    <div class="brand"><svg viewBox="0 0 1000 1000" id="tbIcon" aria-hidden="true"></svg>Bigkas · Alitaptap</div>
+    <div class="tbg" role="group" aria-label="Zoom">
+      <button class="tb" id="zOut" type="button" aria-label="Zoom out">−</button>
+      <span id="zl">100%</span>
+      <button class="tb" id="zIn" type="button" aria-label="Zoom in">+</button>
+      <button class="tb" id="zFit" type="button">Fit all</button>
+    </div>
+    <div class="tbg" role="group" aria-label="Construction guides">
+      <button class="tb" type="button" data-g="grid" aria-pressed="true">Grid</button>
+      <button class="tb" type="button" data-g="circ" aria-pressed="true">Circles</button>
+      <button class="tb" type="button" data-g="anchor" aria-pressed="true">Anchors</button>
+    </div>
+    <span class="sp"></span>
+    <button class="tb mob" type="button" id="bL">Frames</button>
+    <button class="tb mob" type="button" id="bR">Inspect</button>
+    <span class="hint pen" style="font-size:14px">drag to pan · ctrl + scroll or pinch to zoom</span>
+  </div>
+  <aside id="lp" aria-label="Frames">
+    <div class="ph">Frames</div>
+    <div id="fl"></div>
+    <div class="ph" style="margin-top:16px">Files on disk</div>
+    <p class="hint">Everything here lives in <code>mobile/docs/branding/</code>: this board, the concept images in <code>concepts/</code>, tokens in <code>tokens/</code> (CSS, JSON, Dart) and the guide in <code>README.md</code>.</p>
+  </aside>
+  <div id="vp">
+    <div id="world">
+
+      <!-- COVER -->
+      <section class="frame night" id="f-cover">
+        <div class="flab">Cover</div>
+        <div class="g2" style="align-items:center;gap:40px">
+          <div>
+            <div class="wm" style="font-size:118px;color:#fff8ec">b<span class="i">ı<b class="dot"></b></span>gkas</div>
+            <p style="font:700 26px Outfit,sans-serif;margin-top:16px">Basahin. Unawain. Bigkasin.</p>
+            <p style="color:#cfcbe6;font-size:18px">Read it. Understand it. Say it. Direction: <b style="color:#ffd23f">Alitaptap</b>, a firefly that lights each word as you read.</p>
+            <div class="g2" style="margin-top:26px;gap:14px 22px">
+              <div><b style="font:700 18px Outfit,sans-serif;color:#ffd23f">Kaya mo</b><br><span style="color:#cfcbe6">Teens, not kids. Never cute for its own sake.</span></div>
+              <div><b style="font:700 18px Outfit,sans-serif;color:#ffd23f">Malinaw</b><br><span style="color:#cfcbe6">The text is the hero; the brand frames it.</span></div>
+              <div><b style="font:700 18px Outfit,sans-serif;color:#ffd23f">Atin</b><br><span style="color:#cfcbe6">Filipino life and words, without postcard clichés.</span></div>
+              <div><b style="font:700 18px Outfit,sans-serif;color:#ffd23f">Tahimik na tulong</b><br><span style="color:#cfcbe6">Quiet help. No pressure, no time limits.</span></div>
+            </div>
+          </div>
+          <img class="art" src="concepts/alitaptap_scene.webp" alt="Key visual: a teenager reading on a rooftop at dusk while fireflies rise from the phone">
+        </div>
+      </section>
+
+      <!-- LOGO -->
+      <section class="frame paper" id="f-logo">
+        <div class="flab">Wordmark and lockups</div>
+        <h2>Wordmark: a dotless i with a firefly for a dot</h2>
+        <p>Outfit 800, lowercase, no letter-spacing change. The dot is a glowing circle placed halfway between the x-height and the ascender. Clear space on every side equals the x-height.</p>
+        <div id="wmCons" style="background:#fff;border-radius:10px;padding:10px;max-width:860px"></div>
+        <div class="ctl"><button class="chip xp" type="button" data-x="wmCons">Export SVG</button></div>
+        <h3>Lockups and minimum sizes</h3>
+        <div class="g4" id="lockups"></div>
+      </section>
+
+      <!-- ICON -->
+      <section class="frame" id="f-icon">
+        <div class="flab">App icon construction</div>
+        <div class="g2" style="grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:36px">
+          <div>
+            <div id="iconBig"></div>
+            <div class="ctl"><label class="lbl" for="iconStep">Boolean step</label><input type="range" id="iconStep" min="1" max="5" value="5"><span class="lbl" id="iconStepL"></span><button class="chip xp" type="button" data-x="iconBig">Export SVG</button></div>
+          </div>
+          <div>
+            <h2>Five shapes, three booleans</h2>
+            <p>Head: a circle. Each wing: the intersection of two equal circles (a vesica). Head and wings are united into one yellow form; the tail is an ellipse with an inset reading line and the only gradient in the system, its glow.</p>
+            <div class="steps" id="iconSteps"></div>
+            <h3>Sizes</h3>
+            <div class="row" id="iconSizes" style="align-items:flex-end;gap:16px"></div>
+            <h3>From concept to vector</h3>
+            <div class="row" style="gap:16px"><img src="concepts/alitaptap_icon.webp" alt="Generated concept icon" style="width:90px;border-radius:20px"><p class="lbl" style="margin:0">AI concept on the left; the vector rebuild above keeps its shapes on a 1000-unit grid so a designer can refine it.</p></div>
+            <div class="spec" id="iconSpec" style="margin-top:14px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MASCOT CONSTRUCTION -->
+      <section class="frame paper" id="f-mascot">
+        <div class="flab">Mascot construction</div>
+        <div class="g2" style="grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:36px">
+          <div>
+            <div id="mascotBig" style="background:#fff;border-radius:10px"></div>
+            <div class="ctl"><label class="lbl" for="mStep">Boolean step</label><input type="range" id="mStep" min="1" max="5" value="5"><span class="lbl" id="mStepL"></span><button class="chip xp" type="button" data-x="mascotBig">Export SVG</button></div>
+          </div>
+          <div>
+            <h2>Built from circles, measured in heads</h2>
+            <p>One head (H) is the unit. Every part is a circle, an ellipse or the overlap of two circles, so the character can be redrawn at any size and turned in 3D.</p>
+            <table>
+              <thead><tr><th>Part</th><th>Shape</th><th>Size</th></tr></thead>
+              <tbody>
+                <tr><td>Head</td><td>Circle</td><td>1 H</td></tr>
+                <tr><td>Body</td><td>Ellipse</td><td>0.67 H wide × 0.84 H tall</td></tr>
+                <tr><td>Height</td><td>Head top to ground</td><td>about 2 H (2.4 H with antennae)</td></tr>
+                <tr><td>Eye line</td><td>Ellipses minus pupils</td><td>0.58 H below head top; eyes 0.22 H wide</td></tr>
+                <tr><td>Antennae</td><td>Straight lines + circle tips</td><td>On rays 20° either side of vertical, through the head centre</td></tr>
+                <tr><td>Wings</td><td>Vesica (two circles intersected)</td><td>Upper 0.62 H long, lower 0.52 H, behind the body</td></tr>
+                <tr><td>Tail glow</td><td>Ellipse + blur</td><td>0.42 H, peeks out lower right</td></tr>
+                <tr><td>Scarf</td><td>Flattened ellipse + knot</td><td>Sits on the neck line, knot on the right</td></tr>
+              </tbody>
+            </table>
+            <h3>Rules</h3>
+            <ul class="t">
+              <li>Body, head and limbs are one indigo silhouette; no outline strokes.</li>
+              <li>Eyes always white with indigo pupils; the look direction tells the story.</li>
+              <li>The tail is the only thing that glows.</li>
+              <li>Wings are leaf green, never yellow, so the glow stays the hero.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- POSES + SKETCH -->
+      <section class="frame paper" id="f-poses">
+        <div class="flab">Poses and construction sketch</div>
+        <h2>Four core poses</h2>
+        <div class="g2">
+          <figure style="margin:0"><img class="art" src="concepts/alitaptap_mascot.webp" alt="Mascot poses: reading, celebrating, quiet mode, sleeping"><figcaption class="lbl">Reading · celebrating · quiet mode · sleeping</figcaption></figure>
+          <figure style="margin:0"><img class="art" src="concepts/alitaptap_construction_sketch.webp" alt="Construction sketch of the four poses with circles and guide lines"><figcaption class="lbl">Pencil construction: circles, ellipses, vesica wings, line of action</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- 3D -->
+      <section class="frame" id="f-3d">
+        <div class="flab">Mascot in 3D and 2D, live</div>
+        <div class="g2" style="grid-template-columns:560px minmax(0,1fr);gap:32px">
+          <div><canvas id="three" class="nopan" width="560" height="560" aria-label="Rotatable 3D model of the firefly mascot"></canvas><p class="lbl" id="threeMsg">Drag the model to spin it.</p></div>
+          <div>
+            <h2>Same primitives, turned in space</h2>
+            <p>This model is built from the construction shapes on the left: spheres, ellipsoids, a torus scarf and leaf-shaped wings. Flat mode switches to an orthographic camera and flat colour, which is the 2D turnaround.</p>
+            <div class="ctl"><label class="lbl" for="ang">Turn</label><input type="range" id="ang" min="0" max="359" value="30"><span class="lbl" id="angL">30°</span></div>
+            <div class="ctl" id="views">
+              <button class="chip" type="button" data-v="0">Front</button><button class="chip" type="button" data-v="35">Three-quarter</button><button class="chip" type="button" data-v="90">Side</button><button class="chip" type="button" data-v="180">Back</button>
+            </div>
+            <div class="ctl">
+              <button class="chip" type="button" id="tAuto" aria-pressed="false">Auto-rotate</button>
+              <button class="chip" type="button" id="tFlat" aria-pressed="false">Flat 2D</button>
+              <button class="chip" type="button" id="tWire" aria-pressed="false">Wireframe</button>
+            </div>
+            <div class="ctl"><label class="lbl" for="exp">Exploded</label><input type="range" id="exp" min="0" max="100" value="0"></div>
+            <div class="ctl"><button class="chip" type="button" id="mkStrip">Make 8-view turnaround</button><button class="chip xp" type="button" id="xStrip">Export strip PNG</button></div>
+            <div class="strip" id="strip"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TURNAROUND IMAGES -->
+      <section class="frame paper" id="f-turn">
+        <div class="flab">Turnaround sheets</div>
+        <div class="g2">
+          <figure style="margin:0"><img class="art" src="concepts/alitaptap_turnaround_2d.webp" alt="2D turnaround: eight views of the mascot on guide lines"><figcaption class="lbl">2D model sheet: front, ¾, side, back ¾, back, back ¾, side, ¾, with guide lines at antennae, head, eyes, scarf, tail and ground</figcaption></figure>
+          <figure style="margin:0"><img class="art" src="concepts/alitaptap_turnaround_3d.webp" alt="3D render turnaround: front, three-quarter, side and back"><figcaption class="lbl">3D vinyl-figure render: front, ¾, side, back; the tail lights the body and floor</figcaption></figure>
+        </div>
+      </section>
+
+      <!-- MASCOT IN APP -->
+      <section class="frame paper" id="f-use">
+        <div class="flab">Mascot in the app</div>
+        <h2>Moments, not decoration</h2>
+        <div class="g4">
+          <div><div class="crop" style="background-position:0 0"></div><h3>Reading</h3><p>Loading a text, echo reading, the reader's empty state.</p></div>
+          <div><div class="crop" style="background-position:100% 0"></div><h3>Celebrating</h3><p>Level up, milestones, finishing a unit. Never for a single right answer.</p></div>
+          <div><div class="crop" style="background-position:0 100%"></div><h3>Quiet mode</h3><p>Finger to lips. Fireflies make no sound, so this is its home.</p></div>
+          <div><div class="crop" style="background-position:100% 100%"></div><h3>Sleeping</h3><p>Offline, nothing due, a lost streak ("let's light it again").</p></div>
+        </div>
+        <h3>Where the glow appears</h3>
+        <ul class="t">
+          <li><b>Word highlight</b> during audio is the firefly's light: yellow fill plus an underline, never colour alone.</li>
+          <li><b>Streak:</b> "your light has been on for 12 days".</li>
+          <li><b>Known words:</b> a swarm on the progress screen that grows with the count, a picture of growth, not a collection.</li>
+          <li><b>Say it another way:</b> the firefly can wear a cap, a bow tie or a blazer for casual, polite and professional versions.</li>
+        </ul>
+      </section>
+
+      <!-- TYPE -->
+      <section class="frame paper" id="f-type">
+        <div class="flab">Typography: pick one</div>
+        <div class="g2" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px">
+          <div>
+            <h2>Four pairings, all free on Google Fonts</h2>
+            <p>Each pairing has a display face for headings, a UI face for the app, and a reader face for long texts. All are under the SIL Open Font License 1.1. Tap a card to see it in the app on the right; the tokens use Liwanag until you decide.</p>
+            <div class="g2" id="typeCards" style="gap:14px"></div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:center;gap:18px;align-items:flex-start" id="typePhones"></div>
+            <h3>Scale, in the chosen pairing</h3>
+            <div id="typeScale"></div>
+            <h3>Filipino accent test</h3>
+            <p id="diac" style="font-size:22px;line-height:1.5"></p>
+            <p class="lbl">Check every glyph renders in the face itself, not a fallback: pronunciation marks matter in an app named Bigkas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOICE -->
+      <section class="frame night" id="f-voice">
+        <div class="flab">Voice and copy</div>
+        <h2>Warm older cousin, never a teacher wagging a finger</h2>
+        <div class="g2">
+          <div>
+            <table>
+              <thead><tr><th>Moment</th><th>Copy (draft, needs native review)</th></tr></thead>
+              <tbody>
+                <tr><td>Level up</td><td>Lumiwanag ka! Antas 4 ka na.</td></tr>
+                <tr><td>Wrong answer</td><td>Malapit na. Tingnan ang pangungusap na may ilaw.</td></tr>
+                <tr><td>Streak lost</td><td>Namatay ang ilaw, pero sindihan natin ulit. Isang maikling kuwento lang.</td></tr>
+                <tr><td>Quiet mode</td><td>Tahimik na mode. Kami rin, tahimik lang.</td></tr>
+                <tr><td>Reading level</td><td>Tamang-tama ang hirap. Dito ka pinakamabilis matututo.</td></tr>
+                <tr><td>Offline</td><td>Walang signal? May tatlong kuwento kang naka-download.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <h3 style="color:#ffd23f">Taglines</h3>
+            <ul class="t"><li><b>Basahin. Unawain. Bigkasin.</b> Main line.</li><li><b>Bawat salita, may liwanag.</b> Every word, lit up.</li></ul>
+            <h3 style="color:#ffd23f">Say</h3>
+            <ul class="t"><li>Short sentences, "tayo" more than "ikaw".</li><li>Specific praise: what they did well.</li><li>Light, glow, spark as the only metaphors.</li></ul>
+            <h3 style="color:#ffd23f">Avoid</h3>
+            <ul class="t"><li>Baby talk, excess exclamation marks, emoji walls.</li><li>Slang that dates in a year.</li><li>Shame: "you failed", "you lost your streak".</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- RAMPS -->
+      <section class="frame paper" id="f-ramps">
+        <div class="flab">Colour ramps</div>
+        <h2>Five ramps; the outlined step is the brand colour</h2>
+        <p>Tap any step to inspect it, with contrast against paper, white and night.</p>
+        <div id="ramps"></div>
+      </section>
+
+      <!-- TOKENS -->
+      <section class="frame" id="f-tokens" style="background:linear-gradient(90deg,#fff8ec 50%,#0f0d26 50%)">
+        <div class="flab">Light and dark tokens</div>
+        <div class="g2" style="gap:72px">
+          <div id="tokLight"></div>
+          <div id="tokDark" style="color:#fff8ec"></div>
+        </div>
+      </section>
+
+      <!-- DO DONT -->
+      <section class="frame paper" id="f-rules">
+        <div class="flab">Do and don't</div>
+        <h2>Keep the glow precious</h2>
+        <div class="dd">
+          <div class="do"><b>Do</b><ul class="t"><li>Put yellow behind dark ink, as a fill.</li><li>Use the glow for one thing per screen.</li><li>Keep reading surfaces paper or true dark.</li><li>Pair the highlight with an underline.</li></ul></div>
+          <div class="dont"><b>Don't</b><ul class="t"><li>Set yellow text on white or paper.</li><li>Add gradients other than the glow.</li><li>Put the mascot on every screen.</li><li>Recolour the wings yellow or the body black.</li></ul></div>
+        </div>
+        <h3>Icon on backgrounds</h3>
+        <div class="row" id="iconBgs" style="gap:16px"></div>
+      </section>
+
+      <!-- FILES -->
+      <section class="frame paper" id="f-files">
+        <div class="flab">Files and licences</div>
+        <h2>What's on disk</h2>
+        <table>
+          <tbody>
+            <tr><td><code>branding/brand-board.html</code></td><td>This board. Opens in a browser; loads Google Fonts and three.js from a CDN.</td></tr>
+            <tr><td><code>branding/README.md</code></td><td>Brand guide in text: decisions, rules, tokens, type.</td></tr>
+            <tr><td><code>branding/tokens/tokens.css</code></td><td>CSS custom properties, light and dark.</td></tr>
+            <tr><td><code>branding/tokens/tokens.json</code></td><td>Same tokens as JSON for tooling.</td></tr>
+            <tr><td><code>branding/tokens/bigkas_colors.dart</code></td><td>Flutter colours and a ColorScheme builder.</td></tr>
+            <tr><td><code>branding/concepts/*.png</code></td><td>AI concept images: icon, mascot poses, scene, 2D and 3D turnarounds, construction sketch.</td></tr>
+          </tbody>
+        </table>
+        <h3>Licences</h3>
+        <p>Outfit, Atkinson Hyperlegible Next, Literata, Fraunces, Figtree, Newsreader, Unbounded, Manrope, Source Serif 4, Lexend and Architects Daughter: SIL Open Font License 1.1, free for commercial use and app embedding. three.js: MIT. Concept images are AI-generated mood pieces; have a designer redraw final vectors.</p>
+        <p class="lbl">Opened from your disk, the board shows Export buttons on the icon, wordmark, mascot and turnaround.</p>
+      </section>
+
+      <div class="note" id="n1">Only gradient in the whole system: the glow.</div>
+      <div class="note" id="n2">Antennae sit on straight rays through the head centre. Keep them straight.</div>
+      <div class="note" id="n3">Drag to spin. "Flat 2D" is the 2D turnaround view.</div>
+      <div class="note" id="n4">Pick one pairing. Tokens use Liwanag until you decide.</div>
+      <div class="note" id="n5">Highlight = yellow + underline. Never colour alone.</div>
+    </div>
+  </div>
+  <aside id="rp" aria-label="Inspect"><div class="ph">Inspect</div><div id="ins" class="ins"><p class="hint">Select a frame, a colour step or a type card.</p></div></aside>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+if(location.protocol==='file:')document.body.classList.add('local');
+const N='#16133A',Y='#FFD23F',G='#2BB673',C='#FF6B57',W='#FFFFFF',BP='#3d6fd6',PK='#e0457b',GR='#9aa3b5';
+
+/* ---------- frames ---------- */
+const FR=[
+['f-cover','Cover',0,0,1200,860,[['Background','Gabi #16133A'],['Wordmark','Outfit 800'],['Key visual','concepts/alitaptap_scene.webp']]],
+['f-logo','Wordmark and lockups',1300,0,1100,860,[['Typeface','Outfit 800'],['Dot','Circle between x-height and ascender, glow 2.4× its radius'],['Clear space','1 x-height on all sides'],['Minimum','Wordmark 64 px wide; icon 24 px']]],
+['f-icon','App icon construction',2500,0,1360,860,[['Grid','1000 units, 16 × 16'],['Corner radius','224 units (22.4%)'],['Keylines','Circles r 440, 320, 160'],['Booleans','Intersect (wings), union (head + wings), inset (reading line)']]],
+['f-mascot','Mascot construction',0,1000,1200,920,[['Unit','1 head (H) = 190 px at this size'],['Height','≈ 2 H, 2.4 H with antennae'],['Colours','Gabi, Dahon, Koral, Alitaptap, white']]],
+['f-poses','Poses and construction sketch',1300,1000,1100,920,[['Poses','Reading, celebrating, quiet mode, sleeping'],['Source','AI concept images']]],
+['f-3d','Mascot in 3D and 2D, live',2500,1000,1360,920,[['Engine','three.js r128 (MIT)'],['Model','Spheres, ellipsoids, torus, leaf shapes'],['2D','Orthographic camera, flat colour']]],
+['f-turn','Turnaround sheets',0,2060,2400,820,[['2D','concepts/alitaptap_turnaround_2d.webp'],['3D','concepts/alitaptap_turnaround_3d.webp']]],
+['f-use','Mascot in the app',2500,2060,1360,820,[['Rule','Moments only, never on every screen']]],
+['f-type','Typography: pick one',0,3020,2400,1200,[['Licence','SIL OFL 1.1, Google Fonts'],['Default','Liwanag: Outfit, Atkinson Hyperlegible Next, Literata']]],
+['f-voice','Voice and copy',2500,3020,1360,1200,[['Tone','Warm older cousin'],['Main tagline','Basahin. Unawain. Bigkasin.']]],
+['f-ramps','Colour ramps',0,4360,1200,760,[['Ramps','Gabi, Alitaptap, Dahon, Koral, Papel'],['Steps','50 to 900 (950 for Gabi)']]],
+['f-tokens','Light and dark tokens',1300,4360,2560,1060,[['Files','tokens.css, tokens.json, bigkas_colors.dart'],['Rule','Reading highlight is yellow fill + underline in both modes']]],
+['f-rules','Do and don\'t',0,5560,1200,700,[]],
+['f-files','Files and licences',1300,5560,1200,700,[]]];
+const NOTES=[['n1',3560,-130,-3],['n2',-300,1080,2],['n3',3900,1060,-2],['n4',-300,3100,3],['n5',3900,4410,-2]];
+FR.forEach(f=>{const el=$('#'+f[0]);Object.assign(el.style,{left:f[2]+'px',top:f[3]+'px',width:f[4]+'px',height:f[5]+'px'})});
+NOTES.forEach(n=>{const el=$('#'+n[0]);Object.assign(el.style,{left:n[1]+'px',top:n[2]+'px',transform:`rotate(${n[3]}deg)`})});
+$('#fl').innerHTML=FR.map(f=>`<button type="button" data-f="${f[0]}">${f[1]}</button>`).join('');
+
+/* ---------- pan and zoom ---------- */
+const vp=$('#vp'),world=$('#world');
+let S={x:40,y:40,z:.2};
+const apply=()=>{world.style.transform=`translate(${S.x}px,${S.y}px) scale(${S.z})`;const g=24*S.z;vp.style.backgroundSize=`${g}px ${g}px`;vp.style.backgroundPosition=`${S.x}px ${S.y}px`;$('#zl').textContent=Math.round(S.z*100)+'%'};
+const zoomAt=(f,cx,cy)=>{const z=Math.min(3,Math.max(.04,S.z*f));const k=z/S.z;S.x=cx-(cx-S.x)*k;S.y=cy-(cy-S.y)*k;S.z=z;apply()};
+const fitRect=(x,y,w,h,anim)=>{const r=vp.getBoundingClientRect(),pad=60;const z=Math.min(3,Math.max(.04,Math.min((r.width-pad*2)/w,(r.height-pad*2)/h)));S={z,x:r.width/2-(x+w/2)*z,y:r.height/2-(y+h/2)*z};if(anim){world.classList.add('anim');setTimeout(()=>world.classList.remove('anim'),480)}apply()};
+const fitAll=a=>{const xs=FR.map(f=>[f[2],f[3],f[2]+f[4],f[3]+f[5]]);fitRect(-320,-180,Math.max(...xs.map(v=>v[2]))+640,Math.max(...xs.map(v=>v[3]))+240,a)};
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();if(e.ctrlKey||e.metaKey){zoomAt(Math.exp(-e.deltaY*.0022),e.clientX-r.left,e.clientY-r.top)}else{S.x-=e.deltaX;S.y-=e.deltaY;apply()}},{passive:false});
+const P=new Map();let drag=null,pinch=null;
+vp.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,input,label,a,select,.nopan'))return;
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY});vp.setPointerCapture(e.pointerId);
+  if(P.size===1){drag={x:e.clientX,y:e.clientY,sx:S.x,sy:S.y,moved:0,t:e.target};vp.classList.add('drag')}
+  if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};drag=null}
+});
+vp.addEventListener('pointermove',e=>{
+  if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pinch&&P.size===2){const [a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=vp.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;return}
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.abs(dx)+Math.abs(dy));S.x=drag.sx+dx;S.y=drag.sy+dy;apply()}
+});
+const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)pinch=null;if(drag&&P.size===0){if(drag.moved<5)pick(drag.t);drag=null;vp.classList.remove('drag')}};
+vp.addEventListener('pointerup',end);vp.addEventListener('pointercancel',end);
+$('#zIn').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
+$('#zOut').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
+$('#zFit').onclick=()=>fitAll(true);
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='+'||e.key==='=')$('#zIn').click();if(e.key==='-')$('#zOut').click();if(e.key==='0')fitAll(true)});
+$$('[data-g]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);world.classList.toggle('hide-'+b.dataset.g,!on)}));
+$('#bL').onclick=()=>{$('#lp').classList.toggle('open');$('#rp').classList.remove('open')};
+$('#bR').onclick=()=>{$('#rp').classList.toggle('open');$('#lp').classList.remove('open')};
+const setTbh=()=>document.documentElement.style.setProperty('--tbh',$('#tb').offsetHeight+'px');setTbh();
+const roT=new ResizeObserver(setTbh);roT.observe($('#tb'));
+
+/* ---------- inspector ---------- */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const badge=r=>`<span class="aa ${r>=4.5?'ok':r>=3?'mid':'bad'}">${r.toFixed(1)} ${r>=7?'AAA':r>=4.5?'AA':r>=3?'AA large':'fail'}</span>`;
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)).join(', ');
+function selFrame(id,zoom){const f=FR.find(x=>x[0]===id);if(!f)return;$$('.frame').forEach(el=>el.classList.toggle('sel',el.id===id));$$('#fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===id));
+  $('#ins').innerHTML=`<h4>${f[1]}</h4><dl><dt>Position</dt><dd>${f[2]}, ${f[3]}</dd><dt>Size</dt><dd>${f[4]} × ${f[5]}</dd>${f[6].map(s=>`<dt>${s[0]}</dt><dd>${s[1]}</dd>`).join('')}</dl><button class="tb" type="button" id="insZoom">Zoom to frame</button>`;
+  $('#insZoom').onclick=()=>fitRect(f[2],f[3]-50,f[4],f[5]+50,true);
+  if(zoom)fitRect(f[2],f[3]-50,f[4],f[5]+50,true)}
+function selSwatch(hex,name,use){$('#ins').innerHTML=`<div class="big-sw" style="background:${hex}"></div><h4>${name}</h4><dl><dt>Hex</dt><dd>${hex}</dd><dt>RGB</dt><dd>${rgb(hex)}</dd>${use?`<dt>Use</dt><dd>${use}</dd>`:''}<dt>On paper</dt><dd>${badge(ratio(hex,'#FFF8EC'))}</dd><dt>On white</dt><dd>${badge(ratio(hex,'#FFFFFF'))}</dd><dt>On night</dt><dd>${badge(ratio(hex,'#16133A'))}</dd></dl><p class="hint">Ratios are for text of this colour on each ground (or the ground on this colour).</p>`}
+function pick(t){const sw=t.closest('[data-hex]');if(sw){selSwatch(sw.dataset.hex,sw.dataset.name,sw.dataset.use||'');openR();return}const tc=t.closest('[data-tid]');if(tc)return;const fr=t.closest('.frame');if(fr){selFrame(fr.id,false);openR()}}
+const openR=()=>{if(innerWidth<=1000){$('#rp').classList.add('open');$('#lp').classList.remove('open')}};
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){selFrame(b.dataset.f,true);$('#lp').classList.remove('open')}});
+
+/* ---------- geometry helpers ---------- */
+const f1=n=>+n.toFixed(1);
+const pt=p=>f1(p[0])+' '+f1(p[1]);
+function lens(A,B,t){const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),s=t/2,R=(L*L/4+s*s)/(2*s),d=R-s,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,px=-dy/L,py=dx/L;return{R,c1:[mx+px*d,my+py*d],c2:[mx-px*d,my-py*d],d:`M${pt(A)} A${f1(R)} ${f1(R)} 0 0 1 ${pt(B)} A${f1(R)} ${f1(R)} 0 0 1 ${pt(A)}Z`}}
+const ol=`fill="none" stroke="${BP}" stroke-width="2"`;
+const txt=(x,y,s,sz,fill,anc)=>`<text x="${x}" y="${y}" font-family="Architects Daughter, cursive" font-size="${sz||22}" fill="${fill||BP}" text-anchor="${anc||'start'}">${s}</text>`;
+
+/* ---------- icon ---------- */
+const IC={head:[500,318,76],A:[500,420],BL:[118,588],BR:[882,588],t:210,tail:[500,640,120,168],pill:[420,652,160,40]};
+function iconSVG(step,guides,id){
+  const wl=lens(IC.A,IC.BL,IC.t),wr=lens(IC.A,IC.BR,IC.t);const [hx,hy,hr]=IC.head,[tx,ty,trx,try_]=IC.tail,[px,py,pw,ph]=IC.pill;
+  const fillY=on=>on?`fill="${Y}"`:ol;
+  let s=`<svg ${id?`id="${id}"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" style="width:100%;display:block"><defs><filter id="gl${id||''}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="34"/></filter></defs><rect width="1000" height="1000" rx="224" fill="${N}"/>`;
+  if(step>=5)s+=`<ellipse cx="${tx}" cy="${ty}" rx="${trx*1.15}" ry="${try_*1.1}" fill="${Y}" opacity=".55" filter="url(#gl${id||''})"/>`;
+  s+=`<ellipse cx="${tx}" cy="${ty}" rx="${trx}" ry="${try_}" ${fillY(step>=4)}/>`;
+  s+=`<rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="${ph/2}" ${step>=4?'fill="#FFE88F"':ol}/>`;
+  s+=`<path d="${wl.d}" ${fillY(step>=2)}/><path d="${wr.d}" ${fillY(step>=2)}/>`;
+  s+=`<circle cx="${hx}" cy="${hy}" r="${hr}" ${fillY(step>=3)}/>`;
+  if(guides){
+    let g='';for(let i=0;i<=16;i++){const v=i*62.5;g+=`<line x1="${v}" y1="0" x2="${v}" y2="1000"/><line x1="0" y1="${v}" x2="1000" y2="${v}"/>`}
+    s+=`<g class="g-grid" stroke="${GR}" stroke-width="1" opacity=".55">${g}</g>`;
+    s+=`<g class="g-circ" fill="none" stroke="${BP}" stroke-width="2"><circle cx="500" cy="500" r="440" opacity=".6"/><circle cx="500" cy="500" r="320" opacity=".6"/><circle cx="500" cy="500" r="160" opacity=".6"/><rect x="180" y="180" width="640" height="640" opacity=".45"/>${[wl,wr].map(w=>`<circle cx="${f1(w.c1[0])}" cy="${f1(w.c1[1])}" r="${f1(w.R)}" stroke-dasharray="10 8"/><circle cx="${f1(w.c2[0])}" cy="${f1(w.c2[1])}" r="${f1(w.R)}" stroke-dasharray="10 8"/>`).join('')}<circle cx="${hx}" cy="${hy}" r="${hr}"/><ellipse cx="${tx}" cy="${ty}" rx="${trx}" ry="${try_}"/></g>`;
+    const ext=(A,B)=>{const dx=B[0]-A[0],dy=B[1]-A[1];return `<line x1="${f1(A[0]-dx*.3)}" y1="${f1(A[1]-dy*.3)}" x2="${f1(B[0]+dx*.25)}" y2="${f1(B[1]+dy*.25)}"/>`};
+    s+=`<g class="g-anchor" stroke="${PK}" stroke-width="2" stroke-dasharray="14 10"><line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="420" x2="1000" y2="420"/><line x1="0" y1="588" x2="1000" y2="588"/>${ext(IC.A,IC.BL)}${ext(IC.A,IC.BR)}</g>`;
+    s+=`<g class="g-anchor">${txt(510,410,'wing root',24,PK)}${txt(40,578,'wing tips',24,PK)}</g><g class="g-circ">${txt(f1(wl.c2[0])-60,f1(wl.c2[1])-f1(wl.R)+40,'R '+Math.round(wl.R),24)}${txt(590,318,'head r 76',24)}${txt(640,800,'tail 240 × 336',24)}</g>`;
+  }
+  return s+'</svg>';
+}
+const ISTEP=['1 · primitives','2 · intersect: wings','3 · union: head + wings','4 · tail + inset line','5 · glow, final'];
+const drawIcon=()=>{const st=+$('#iconStep').value;$('#iconBig').innerHTML=iconSVG(st,true,'iconSvg');$('#iconStepL').textContent=ISTEP[st-1]};
+$('#iconStep').addEventListener('input',drawIcon);
+$('#iconSteps').innerHTML=[1,2,3,4,5].map(i=>`<figure>${iconSVG(i,false,'s'+i)}<figcaption>${ISTEP[i-1].slice(4)}</figcaption></figure>`).join('');
+$('#iconSizes').innerHTML=[120,60,40,29].map(z=>`<div style="text-align:center"><div style="width:${z}px;border-radius:${z*.224}px;overflow:hidden">${iconSVG(5,false,'z'+z)}</div><span class="lbl" style="font-size:14px">${z}</span></div>`).join('');
+const wl0=lens(IC.A,IC.BL,IC.t);
+$('#iconSpec').innerHTML=`<span class="lbl">Head circle r 76 at (500, 318) · wings: vesica from (500, 420) to (118, 588), width 210, circles R ${Math.round(wl0.R)} · tail ellipse 240 × 336 at (500, 640) · reading line 160 × 40, r 20 · glow: tail ellipse at 1.15×, blur 34, 55% opacity</span>`;
+$('#tbIcon').innerHTML=iconSVG(5,false,'tb').replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+$('#iconBgs').innerHTML=[['#FFF8EC','Paper'],['#FFFFFF','White'],['#16133A','Night'],['#2BB673','Dahon (avoid)']].map(b=>`<div style="background:${b[0]};padding:18px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);text-align:center"><div style="width:80px;border-radius:18px;overflow:hidden">${iconSVG(5,false,'bg'+b[1].slice(0,3))}</div><span class="lbl" style="font-size:14px;color:${b[0]==='#16133A'?'#fff8ec':'#4b4858'}">${b[1]}</span></div>`).join('');
+
+/* ---------- mascot ---------- */
+function mascotSVG(step,guides,id){
+  const hc=[200,230],HR=95;
+  const ant=[-110,-70].map(a=>{const r=a*Math.PI/180;return{b:[hc[0]+HR*Math.cos(r),hc[1]+HR*Math.sin(r)],t:[hc[0]+172*Math.cos(r),hc[1]+172*Math.sin(r)],far:[hc[0]+215*Math.cos(r),hc[1]+215*Math.sin(r)]}});
+  const wings=[[[168,352],[66,290],70],[[168,378],[84,438],58]].flatMap(w=>[w,[[400-w[0][0],w[0][1]],[400-w[1][0],w[1][1]],w[2]]]).map(w=>lens(w[0],w[1],w[2]));
+  const f=(on,c)=>on?`fill="${c}"`:ol;
+  const sil=step>=3,face=step>=4;
+  let s=`<svg ${id?`id="${id}"`:''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" style="width:100%;display:block"><defs><filter id="mg${id||''}" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter></defs>`;
+  s+=`<ellipse cx="200" cy="524" rx="82" ry="8" fill="${N}" opacity="${step>=5?.12:0}"/>`;
+  wings.forEach(w=>s+=`<path d="${w.d}" ${f(step>=2,G)} ${step>=2?'opacity=".95"':''}/>`);
+  if(step>=5)s+=`<ellipse cx="244" cy="452" rx="58" ry="62" fill="${Y}" opacity=".6" filter="url(#mg${id||''})"/>`;
+  s+=`<ellipse cx="244" cy="452" rx="40" ry="44" ${f(face,Y)}/>`;
+  s+=`<ellipse cx="180" cy="472" rx="14" ry="34" ${f(sil,N)}/><ellipse cx="220" cy="472" rx="14" ry="34" ${f(sil,N)}/>`;
+  s+=`<ellipse cx="174" cy="510" rx="24" ry="12" ${f(sil,N)}/><ellipse cx="226" cy="510" rx="24" ry="12" ${f(sil,N)}/>`;
+  s+=`<ellipse cx="200" cy="402" rx="64" ry="80" ${f(sil,N)}/>`;
+  s+=`<ellipse cx="140" cy="404" rx="13" ry="36" transform="rotate(18 140 404)" ${f(sil,N)}/><ellipse cx="260" cy="404" rx="13" ry="36" transform="rotate(-18 260 404)" ${f(sil,N)}/>`;
+  ant.forEach(a=>{s+=`<line x1="${f1(a.b[0])}" y1="${f1(a.b[1])}" x2="${f1(a.t[0])}" y2="${f1(a.t[1])}" stroke="${sil?N:BP}" stroke-width="${sil?7:2}" stroke-linecap="round"/><circle cx="${f1(a.t[0])}" cy="${f1(a.t[1])}" r="12" ${f(sil,N)}/>`});
+  s+=`<circle cx="200" cy="230" r="95" ${f(sil,N)}/>`;
+  s+=`<ellipse cx="200" cy="328" rx="62" ry="15" ${f(face,C)}/><ellipse cx="252" cy="336" rx="17" ry="9" transform="rotate(25 252 336)" ${f(face,C)}/><ellipse cx="258" cy="350" rx="15" ry="8" transform="rotate(62 258 350)" ${f(face,C)}/>`;
+  [[164,169,173],[236,241,245]].forEach(e=>{s+=`<ellipse cx="${e[0]}" cy="244" rx="21" ry="25" ${f(face,W)}/><circle cx="${e[1]}" cy="248" r="12" ${face?`fill="${N}"`:ol}/>${face?`<circle cx="${e[2]}" cy="242" r="4" fill="${W}"/>`:''}`});
+  s+=`<path d="M186 284 Q200 297 214 284" fill="none" stroke="${face?W:BP}" stroke-width="${face?5:2}" stroke-linecap="round"/>`;
+  if(guides){
+    const ys=[[ant[0].t[1],'antennae'],[135,'head top · 0'],[244,'eye line'],[325,'neck · 1 H'],[402,'body centre'],[522,'ground · ≈2 H']];
+    s+=`<g class="g-grid" stroke="${GR}" stroke-width="1">${ys.map(y=>`<line x1="0" y1="${f1(y[0])}" x2="400" y2="${f1(y[0])}"/>`).join('')}<line x1="200" y1="0" x2="200" y2="560"/><line x1="136" y1="0" x2="136" y2="560" opacity=".5"/><line x1="264" y1="0" x2="264" y2="560" opacity=".5"/></g>`;
+    s+=`<g class="g-grid">${ys.map(y=>txt(392,f1(y[0])-5,y[1],15,'#6b6b78','end')).join('')}</g>`;
+    s+=`<g class="g-circ" fill="none" stroke="${BP}" stroke-width="1.5"><circle cx="200" cy="230" r="95"/><ellipse cx="200" cy="402" rx="64" ry="80"/><ellipse cx="244" cy="452" rx="40" ry="44"/>${wings.map(w=>`<circle cx="${f1(w.c1[0])}" cy="${f1(w.c1[1])}" r="${f1(w.R)}" stroke-dasharray="6 5" opacity=".7"/><circle cx="${f1(w.c2[0])}" cy="${f1(w.c2[1])}" r="${f1(w.R)}" stroke-dasharray="6 5" opacity=".7"/>`).join('')}<ellipse cx="164" cy="244" rx="21" ry="25"/><ellipse cx="236" cy="244" rx="21" ry="25"/></g>`;
+    s+=`<g class="g-anchor" stroke="${PK}" stroke-width="1.5" stroke-dasharray="8 6">${ant.map(a=>`<line x1="200" y1="230" x2="${f1(a.far[0])}" y2="${f1(a.far[1])}"/>`).join('')}<line x1="40" y1="328" x2="360" y2="328"/></g><g class="g-anchor">${txt(206,26,'±20°',18,PK)}${txt(20,322,'scarf line',16,PK)}</g>`;
+  }
+  return s+'</svg>';
+}
+const MSTEP=['1 · primitives','2 · intersect: wings','3 · union: silhouette','4 · subtract: eyes, scarf','5 · glow, final'];
+const drawMascot=()=>{const st=+$('#mStep').value;$('#mascotBig').innerHTML=mascotSVG(st,true,'mascotSvg');$('#mStepL').textContent=MSTEP[st-1]};
+$('#mStep').addEventListener('input',drawMascot);
+
+/* ---------- wordmark construction ---------- */
+function drawWordmark(){
+  const fs=180,cv=document.createElement('canvas').getContext('2d');cv.font=`800 ${fs}px Outfit`;
+  const m=t=>cv.measureText(t);let xh=m('x').actualBoundingBoxAscent,asc=m('b').actualBoundingBoxAscent,desc=m('g').actualBoundingBoxDescent;
+  if(!xh||!asc){xh=fs*.52;asc=fs*.74;desc=fs*.22}
+  const wb=m('b').width,wi=m('ı').width,tw=m('bıgkas').width,pad=xh;
+  const Wd=tw+pad*2,Hd=asc+desc+pad*2,base=pad+asc,r=wi*.27,cx=pad+wb+wi/2,cy=base-(xh+asc)/2+r*.15;
+  const L=(y,l)=>`<line x1="0" y1="${f1(y)}" x2="${f1(Wd)}" y2="${f1(y)}"/>`+txt(6,f1(y-5),l,14,'#6b6b78','start');
+  const svg=`<svg id="wmSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(Wd)} ${f1(Hd)}" style="width:100%;display:block"><defs><filter id="wg" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${f1(r*.9)}"/></filter></defs>
+  <g class="g-grid" stroke="${GR}" stroke-width="1.5">${L(pad,'ascender')}${L(base-xh,'x-height')}${L(base,'baseline')}${L(base+desc,'descender')}</g>
+  <g class="g-anchor" fill="none" stroke="${PK}" stroke-width="2" stroke-dasharray="10 8"><rect x="2" y="2" width="${f1(Wd-4)}" height="${f1(Hd-4)}"/><rect x="${f1(pad)}" y="${f1(pad)}" width="${f1(tw)}" height="${f1(asc+desc)}"/></g>
+  <g class="g-anchor">${txt(f1(Wd-10),f1(Hd-pad/2+6),'clear space = x-height',18,PK,'end')}</g>
+  <text x="${f1(pad)}" y="${f1(base)}" font-family="Outfit, sans-serif" font-weight="800" font-size="${fs}" fill="${N}">bıgkas</text>
+  <circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r*2.4)}" fill="${Y}" opacity=".55" filter="url(#wg)"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}" fill="${Y}"/>
+  <g class="g-circ" fill="none" stroke="${BP}" stroke-width="1.5"><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r)}"/><circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r*2.4)}" stroke-dasharray="6 5"/><line x1="${f1(cx)}" y1="${f1(pad-10)}" x2="${f1(cx)}" y2="${f1(base+10)}"/></g>
+  <g class="g-circ">${txt(f1(cx+r*2.8),f1(pad-12),'dot: midway x-height to ascender · glow 2.4 r',17)}</g></svg>`;
+  $('#wmCons').innerHTML=svg;
+}
+const lock=(bg,ink,iconOn,size,label)=>`<div style="background:${bg};border-radius:12px;padding:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1);display:grid;gap:8px;align-content:start"><div class="row" style="gap:${size*.25}px">${iconOn?`<div style="width:${size*1.1}px;border-radius:${size*.25}px;overflow:hidden;flex:none">${iconSVG(5,false,'l'+label.length+size)}</div>`:''}<span class="wm" style="font-size:${size}px;color:${ink}">b<span class="i">ı<b class="dot"></b></span>gkas</span></div><span class="lbl" style="font-size:14px;color:${bg==='#16133A'?'#cfcbe6':'#4b4858'}">${label}</span></div>`;
+$('#lockups').innerHTML=lock('#FFF8EC','#16133A',true,44,'Horizontal on paper')+lock('#16133A','#FFF8EC',true,44,'Horizontal on night')+lock('#FFFFFF','#16133A',false,44,'Wordmark alone')+lock('#FFF8EC','#16133A',true,18,'Minimum: 64 px wide');
+
+/* ---------- ramps and tokens ---------- */
+const RAMPS=[['Gabi',{50:'#F1F0FA',100:'#E2E0F5',200:'#C4C0EA',300:'#9F98D9',400:'#7A71C4',500:'#574DA8',600:'#3F3689',700:'#2D266B',800:'#1F1A4E',900:'#16133A',950:'#0D0B24'},900],['Alitaptap',{50:'#FFFBEA',100:'#FFF3C4',200:'#FFE88F',300:'#FFDD5C',400:'#FFD23F',500:'#F5BC0F',600:'#D49A00',700:'#A87400',800:'#7A5300',900:'#4D3400'},400],['Dahon',{50:'#EAFBF2',100:'#C8F3DC',200:'#95E6BC',300:'#5CD399',400:'#2BB673',500:'#1E9A5E',600:'#167C4C',700:'#11603B',800:'#0C452B',900:'#072C1B'},400],['Koral',{50:'#FFF0EE',100:'#FFDAD5',200:'#FFB6AC',300:'#FF8F80',400:'#FF6B57',500:'#F24A35',600:'#D13521',700:'#A72818',800:'#7A1D11',900:'#4E120B'},400],['Papel',{0:'#FFFFFF',50:'#FFFCF6',100:'#FFF8EC',200:'#F3EBDC',300:'#E2D8C6',400:'#BDB2A0',500:'#8F8676',600:'#6A6255',700:'#4A443B',800:'#2E2A25',900:'#1A1815'},100]];
+$('#ramps').innerHTML=RAMPS.map(r=>{const e=Object.entries(r[1]);const pad=11-e.length;return `<div class="ramp"><span class="n">${r[0]}</span>${e.map(([k,v])=>`<button type="button" data-hex="${v}" data-name="${r[0]} ${k}" class="${+k===r[2]?'brand':''}" style="background:${v};color:${lum(v)>.4?'#16133a':'#fff8ec'}">${k}</button>`).join('')}${'<span></span>'.repeat(pad)}</div>`}).join('');
+const TOK={light:{background:'#FFF8EC',surface:'#FFFFFF',surfaceAlt:'#F3EBDC',reader:'#FFFCF6',ink:'#16133A',readerInk:'#16133A',inkMuted:'#57537A',border:'#E2D8C6',primary:'#16133A',onPrimary:'#FFD23F',highlight:'#FFD23F',onHighlight:'#16133A',link:'#574DA8',success:'#167C4C',warning:'#A87400',error:'#D13521',streak:'#FF6B57',glow:'#FFD23F'},dark:{background:'#0F0D26',surface:'#1A1740',surfaceAlt:'#241F55',reader:'#15122F',ink:'#FFF8EC',readerInk:'#EDE6D6',inkMuted:'#BDB8DE',border:'#2D2866',primary:'#FFD23F',onPrimary:'#16133A',highlight:'#FFD23F',onHighlight:'#16133A',link:'#9F98D9',success:'#5CD399',warning:'#FFDD5C',error:'#FF8F80',streak:'#FF6B57',glow:'#FFD23F'}};
+const USE={background:'App ground',surface:'Cards, sheets',surfaceAlt:'Tracks, chips',reader:'Reading page',ink:'Text',readerInk:'Reading text',inkMuted:'Secondary text',border:'Dividers, outlines',primary:'Main buttons',onPrimary:'Text on main buttons',highlight:'Current word, reading glow',onHighlight:'Text on highlight',link:'Links, info',success:'Correct, known',warning:'Careful, due soon',error:'Wrong, errors',streak:'Streak flame',glow:'Mascot tail, milestones'};
+const PAIR={ink:'background',readerInk:'reader',inkMuted:'background',onPrimary:'primary',onHighlight:'highlight',link:'background',success:'background',warning:'background',error:'background'};
+const phoneVars=t=>`--p-bg:${t.background};--p-ink:${t.ink};--p-card:${t.surface};--p-alt:${t.surfaceAlt};--p-line:${t.border};--p-mute:${t.inkMuted};--p-reader:${t.reader};--p-rink:${t.readerInk};--p-btn:${t.primary};--p-btnink:${t.onPrimary};--p-ok:${t.success};--p-streak:${t.streak}`;
+const reader=t=>`<div class="phone" style="${phoneVars(t)}"><div class="sb"><span>9:41</span><span>87%</span></div><div class="scr"><div class="meta">Kuwento · Antas 3 · 4 minuto · Isinulat ng AI</div><div class="ttl">Ang Hindi Nagbayad</div><div class="prog"><i></i></div><div class="txt">Napansin ni Jessa ang lalaking nakaupo sa dulo ng karinderya. <span class="hl">Nag-aalangan</span> siyang lumapit, pero alam niyang hindi pa ito nagbabayad. Kilala niya ang mukhang iyon: <span class="up">kaklase</span> niya ito.</div></div><div class="tap"><b>nag-aalangan</b>Ugat: alangan. Hindi sigurado kung gagawin ang isang bagay.<br><span style="color:var(--p-mute)">English: hesitating</span><br><span class="st" style="color:var(--p-ok)">Natututo 2</span></div><div class="bar"><span>Aa</span><span class="play"></span><span>Isalin</span></div></div>`;
+const home=t=>`<div class="phone" style="${phoneVars(t)}"><div class="sb"><span>9:41</span><span>87%</span></div><div class="scr"><div class="meta">Magandang gabi, Ana</div><div class="row"><div class="ring"><span>28<br>/40 XP</span></div><div><div class="big">12</div><div style="font-size:12px">araw na sunod-sunod<br><span style="color:var(--p-mute)">Freeze: handa</span></div></div></div><div class="row"><div class="stat"><b>48,200</b><span>salitang nabasa</span></div><div class="stat"><b>2,340</b><span>salitang alam</span></div></div><div class="btn">Bagong kuwento</div><div class="stat"><span>Antas 3 · Instructional</span><b style="font-size:15px">Tamang-tama ang hirap.</b></div></div><div class="bar"><span>Home</span><span>Aklatan</span><span>Practice</span><span>Ako</span></div></div>`;
+const tokTable=(mode,t)=>`<h2>${mode==='light'?'Light mode':'Dark mode'}</h2><div class="g2" style="grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start"><table><thead><tr><th>Token</th><th>Value</th><th>Contrast</th></tr></thead><tbody>${Object.entries(t).map(([k,v])=>`<tr data-hex="${v}" data-name="${mode} · ${k}" data-use="${USE[k]}" style="cursor:pointer"><td><b>${k}</b><br><span style="font-size:12px;opacity:.75">${USE[k]}</span></td><td style="white-space:nowrap"><span class="sw" style="background:${v}"></span> ${v}</td><td>${PAIR[k]?badge(ratio(v,t[PAIR[k]]))+` <span style="font-size:11px;opacity:.7">on ${PAIR[k]}</span>`:''}</td></tr>`).join('')}</tbody></table><div style="display:flex;gap:18px">${reader(t)}${home(t)}</div></div>`;
+$('#tokLight').innerHTML=tokTable('light',TOK.light);$('#tokDark').innerHTML=tokTable('dark',TOK.dark);
+
+/* ---------- typography ---------- */
+const TYPES=[
+{id:'liwanag',name:'Liwanag',mean:'light',d:'Outfit',dw:800,u:'Atkinson Hyperlegible Next',r:'Literata',why:'A round geometric display that echoes the firefly, a UI face made by the Braille Institute for legibility, and a reading serif designed for long text on screens.',pros:'Most legible interface; round shapes match the mascot.',cons:'Three families to load; Outfit has no italics.',rec:1},
+{id:'pahina',name:'Pahina',mean:'page',d:'Fraunces',dw:700,u:'Figtree',r:'Newsreader',why:'A soft, warm serif for headings gives a bookish, literary voice; Figtree keeps the app clean; Newsreader is built for reading.',pros:'Feels like a favourite book; stands apart from gamified apps.',cons:'Serif headings may read older to some teens.'},
+{id:'sigla',name:'Sigla',mean:'energy',d:'Unbounded',dw:700,u:'Manrope',r:'Source Serif 4',why:'A wide, confident display for a youthful voice, a modern grotesque interface and a sturdy reading serif.',pros:'Most energetic; strong for milestones and social posts.',cons:'Wide letters eat phone space; loud beside calm reading.'},
+{id:'linaw',name:'Linaw',mean:'clarity',d:'Lexend',dw:700,u:'Lexend',r:'Lexend',why:'One family everywhere, designed around research on reading fluency, with generous spacing.',pros:'Smallest download; a good dyslexia-friendly default.',cons:'Least character; long passages feel less bookish.'}];
+let tSel=store.get('bigkas-type');if(!TYPES.some(t=>t.id===tSel))tSel='liwanag';
+const SCALE=[['Display',40,44,'d','Lumiwanag ka!'],['Heading 1',32,36,'d','Antas 4 ka na'],['Heading 2',24,30,'d','Bagong kuwento'],['Body',16,24,'u','Napansin ni Jessa ang lalaki sa dulo.'],['Small',14,20,'u','Isinulat ng AI · 4 minuto'],['Reader',18,30,'r','Nag-aalangan siyang lumapit.']];
+function drawType(){
+  const t=TYPES.find(x=>x.id===tSel);
+  $('#typeCards').innerHTML=TYPES.map(x=>`<button type="button" class="tcard" data-tid="${x.id}" aria-pressed="${x.id===tSel}"><span class="pen" style="font-size:17px">${x.name} · ${x.mean} ${x.rec?'<span class="rec">recommended</span>':''}</span><div class="d" style="font-family:'${x.d}';font-weight:${x.dw}">Basahin. Unawain.</div><div class="u" style="font-family:'${x.u}'">Bagong kuwento · 5-minutong basa · 48,200 salita</div><div class="r" style="font-family:'${x.r}'">Nag-aalangan siyang lumapit, pero alam niyang hindi pa ito nagbabayad.</div><small><b>${x.d}</b> / ${x.u} / ${x.r}</small><small>${x.why}</small><small>+ ${x.pros}</small><small>− ${x.cons}</small></button>`).join('');
+  const ft=$('#f-type');ft.style.setProperty('--t-display',`'${t.d}',sans-serif`);ft.style.setProperty('--t-ui',`'${t.u}',sans-serif`);ft.style.setProperty('--t-reader',`'${t.r}',serif`);ft.style.setProperty('--t-dw',t.dw);
+  $('#typePhones').innerHTML=reader(TOK.light)+home(TOK.dark);
+  $('#typeScale').innerHTML=`<table><tbody>${SCALE.map(s=>`<tr><td class="lbl" style="white-space:nowrap">${s[0]}<br>${s[1]}/${s[2]}</td><td style="font-family:'${s[3]==='d'?t.d:s[3]==='u'?t.u:t.r}';font-weight:${s[3]==='d'?t.dw:400};font-size:${s[1]}px;line-height:${s[2]}px">${s[4]}</td></tr>`).join('')}</tbody></table>`;
+  $('#diac').innerHTML=`<span style="font-family:'${t.d}';font-weight:${t.dw}">bigkás · dugô · tubò · Niño</span><br><span style="font-family:'${t.u}'">bigkás · dugô · tubò · Niño · ñ</span><br><span style="font-family:'${t.r}'">bigkás · dugô · tubò · Niño · ñ</span>`;
+  $('#ins').innerHTML=`<h4>Typography: ${t.name}</h4><dl><dt>Display</dt><dd>${t.d} ${t.dw}</dd><dt>Interface</dt><dd>${t.u} 400 / 700</dd><dt>Reader</dt><dd>${t.r} 400, 16–24 px</dd><dt>Licence</dt><dd>SIL OFL 1.1, Google Fonts</dd><dt>Why</dt><dd>${t.why}</dd></dl>`;
+}
+$('#typeCards').addEventListener('click',e=>{const b=e.target.closest('[data-tid]');if(!b)return;tSel=b.dataset.tid;store.set('bigkas-type',tSel);drawType();openR()});
+const ft0=$('#f-tokens');ft0.style.setProperty('--t-display',"'Outfit',sans-serif");ft0.style.setProperty('--t-ui',"'Atkinson Hyperlegible Next',sans-serif");ft0.style.setProperty('--t-reader',"'Literata',serif");ft0.style.setProperty('--t-dw','800');
+
+/* ---------- 3D ---------- */
+const T=window.THREE,cv3=$('#three');let R3=null;
+if(!T){$('#threeMsg').textContent='3D needs a connection to load three.js; the turnaround images below still show every view.'}
+else{try{
+  const ren=new T.WebGLRenderer({canvas:cv3,antialias:true,alpha:true,preserveDrawingBuffer:true});ren.setPixelRatio(Math.min(2,devicePixelRatio||1));ren.setSize(560,560,false);
+  const sc=new T.Scene();const per=new T.PerspectiveCamera(30,1,.1,100);per.position.set(0,2.0,11.2);per.lookAt(0,1.75,0);
+  const ort=new T.OrthographicCamera(-2.55,2.55,2.55,-2.55,.1,100);ort.position.set(0,1.8,10);ort.lookAt(0,1.8,0);
+  sc.add(new T.HemisphereLight(0xffffff,0x3a3560,.95));const dl=new T.DirectionalLight(0xffffff,.75);dl.position.set(3,6,5);sc.add(dl);
+  const root=new T.Group();sc.add(root);const meshes=[],parts=[];
+  const mat=(hex,o={})=>{const std=new T.MeshStandardMaterial(Object.assign({color:hex,roughness:.6,metalness:0},o));const flat=new T.MeshBasicMaterial({color:hex,transparent:!!o.transparent,opacity:o.opacity||1,side:o.side||T.FrontSide});return{std,flat}};
+  const mk=(geo,m,parent)=>{const me=new T.Mesh(geo,m.std);me.userData.m=m;meshes.push(me);(parent||root).add(me);return me};
+  const sph=new T.SphereGeometry(1,48,32);
+  const part=(obj,base,k)=>{obj.position.copy(base);const c=new T.Vector3(0,1.4,0);const d=base.clone().sub(c);if(d.length()<.01)d.set(0,0,1);parts.push({o:obj,b:base.clone(),d:d.normalize().multiplyScalar(k||1)})};
+  const IND=mat(0x1e1a45),GRN=mat(0x2bb673,{transparent:true,opacity:.9,side:T.DoubleSide}),COR=mat(0xff6b57),WHT=mat(0xffffff),PUP=mat(0x0d0b24),YEL=mat(0xffd23f,{emissive:0xffd23f,emissiveIntensity:.85});
+  const ell=(m,s,parent)=>{const me=mk(sph,m,parent);me.scale.set(s[0],s[1],s[2]);return me};
+  const headG=new T.Group();root.add(headG);part(headG,new T.Vector3(0,2.25,0),1.3);
+  ell(IND,[1,1,1],headG);
+  [-1,1].forEach(s=>{const e=ell(WHT,[.22,.27,.1],headG);e.position.set(s*.37,.08,.88);const p=ell(PUP,[.11,.13,.05],headG);p.position.set(s*.37+.03,.05,.97);const g=ell(WHT,[.035,.035,.035],headG);g.position.set(s*.37+.07,.12,1.01);
+    const cur=new T.QuadraticBezierCurve3(new T.Vector3(s*.3,.92,.05),new T.Vector3(s*.44,1.32,.12),new T.Vector3(s*.64,1.62,.1));mk(new T.TubeGeometry(cur,24,.045,8,false),IND,headG);const tip=ell(IND,[.13,.13,.13],headG);tip.position.copy(cur.getPoint(1))});
+  const sm=mk(new T.TorusGeometry(.16,.028,8,24,Math.PI),WHT,headG);sm.rotation.set(-.25,0,Math.PI);sm.position.set(0,-.22,.95);
+  const body=ell(IND,[.66,.8,.6]);part(body,new T.Vector3(0,.98,0),.6);
+  const tail=ell(YEL,[.46,.5,.46]);part(tail,new T.Vector3(0,.72,-.52),1.4);
+  const pl=new T.PointLight(0xffd23f,1.3,5);tail.add(pl);pl.position.set(0,0,-1.2);
+  [-1,1].forEach(s=>{const lg=ell(IND,[.15,.34,.15]);part(lg,new T.Vector3(s*.22,.3,0),.9);const ft=ell(IND,[.24,.12,.32]);part(ft,new T.Vector3(s*.24,.08,.08),1.1);
+    const ar=ell(IND,[.14,.36,.14]);ar.rotation.z=s*.38;part(ar,new T.Vector3(s*.66,1.02,.05),1.2)});
+  const scarf=new T.Group();root.add(scarf);part(scarf,new T.Vector3(0,1.62,0),.5);
+  const tor=mk(new T.TorusGeometry(.56,.12,16,48),COR,scarf);tor.rotation.x=Math.PI/2;
+  [[.42,-.1,.42,.5],[.5,-.2,.36,1.1]].forEach(k=>{const kn=ell(COR,[.2,.12,.07],scarf);kn.position.set(k[0],k[1],k[2]);kn.rotation.z=k[3]});
+  const leaf=(L,w)=>{const sh=new T.Shape();sh.moveTo(0,0);sh.quadraticCurveTo(w,L/2,0,L);sh.quadraticCurveTo(-w,L/2,0,0);return new T.ShapeGeometry(sh,24)};
+  [-1,1].forEach(s=>{[[1.25,.42,1.05,1.42],[.95,.34,2.15,1.3]].forEach(w=>{const pv=new T.Group();root.add(pv);pv.rotation.set(0,s*.35,-s*w[2]);part(pv,new T.Vector3(s*.18,w[3],-.42),1.6);mk(leaf(w[0],w[1]),GRN,pv)})});
+  const sh=new T.Mesh(new T.CircleGeometry(1.1,40),new T.MeshBasicMaterial({color:0x16133a,transparent:true,opacity:.12}));sh.rotation.x=-Math.PI/2;sh.position.y=.005;sc.add(sh);
+  let flat=false,wire=false,auto=false,ang=30,tilt=0,ex=0,raf=0;
+  const render=()=>{root.rotation.y=ang*Math.PI/180;root.rotation.x=tilt;ren.render(sc,flat?ort:per)};
+  const setAng=a=>{ang=((a%360)+360)%360;$('#ang').value=Math.round(ang);$('#angL').textContent=Math.round(ang)+'°';render()};
+  const setMats=()=>{meshes.forEach(m=>{m.material=flat?m.userData.m.flat:m.userData.m.std;m.material.wireframe=wire});pl.intensity=flat?0:1.3;render()};
+  const setEx=v=>{ex=v;parts.forEach(p=>p.o.position.copy(p.b).addScaledVector(p.d,ex*1.1));render()};
+  $('#ang').addEventListener('input',e=>setAng(+e.target.value));
+  $('#views').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){tilt=0;setAng(+b.dataset.v)}});
+  const loop=()=>{setAng(ang+.6);raf=auto?requestAnimationFrame(loop):0};
+  $('#tAuto').onclick=e=>{auto=!auto;e.target.setAttribute('aria-pressed',auto);if(auto&&!raf)raf=requestAnimationFrame(loop)};
+  $('#tFlat').onclick=e=>{flat=!flat;e.target.setAttribute('aria-pressed',flat);setMats()};
+  $('#tWire').onclick=e=>{wire=!wire;e.target.setAttribute('aria-pressed',wire);setMats()};
+  $('#exp').addEventListener('input',e=>setEx(e.target.value/100));
+  let d3=null;cv3.addEventListener('pointerdown',e=>{e.stopPropagation();d3={x:e.clientX,y:e.clientY,a:ang,t:tilt};cv3.setPointerCapture(e.pointerId)});
+  cv3.addEventListener('pointermove',e=>{if(!d3)return;tilt=Math.max(-.5,Math.min(.5,d3.t+(e.clientY-d3.y)*.005));setAng(d3.a+(e.clientX-d3.x)*.6)});
+  cv3.addEventListener('pointerup',()=>d3=null);cv3.addEventListener('pointercancel',()=>d3=null);
+  let stripUrls=[];
+  $('#mkStrip').onclick=()=>{const keep={flat,ang,tilt,wire};flat=true;wire=false;tilt=0;setMats();stripUrls=[0,45,90,135,180,225,270,315].map(a=>{ang=a;render();return [a,cv3.toDataURL('image/png')]});flat=keep.flat;wire=keep.wire;tilt=keep.tilt;ang=keep.ang;setMats();
+    $('#strip').innerHTML=stripUrls.map(u=>`<figure><img src="${u[1]}" alt="Mascot at ${u[0]} degrees"><figcaption>${u[0]}°</figcaption></figure>`).join('')};
+  $('#xStrip').onclick=()=>{if(!stripUrls.length)$('#mkStrip').click();const c=document.createElement('canvas');c.width=560*8;c.height=560;const x=c.getContext('2d');let n=0;stripUrls.forEach((u,i)=>{const im=new Image();im.onload=()=>{x.drawImage(im,i*560,0,560,560);if(++n===8){const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='alitaptap_turnaround_live.png';a.click()}};im.src=u[1]})};
+  setMats();setAng(30);$('#mkStrip').click();R3=true;
+}catch(err){$('#threeMsg').textContent='3D is unavailable in this browser; the turnaround images still show every view.'}}
+
+/* ---------- export (local only) ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;const svg=$('#'+b.dataset.x+' svg');if(!svg)return;const blob=new Blob(['<?xml version="1.0" encoding="UTF-8"?>\n'+svg.outerHTML],{type:'image/svg+xml'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=b.dataset.x+'.svg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
+
+/* ---------- boot ---------- */
+drawIcon();drawMascot();drawType();
+(document.fonts?document.fonts.load('800 180px Outfit').then(drawWordmark,drawWordmark):drawWordmark());
+if(document.fonts)document.fonts.ready.then(drawWordmark);
+$('#ramps').addEventListener('click',e=>{const b=e.target.closest('[data-hex]');if(b){selSwatch(b.dataset.hex,b.dataset.name,'');openR()}});
+fitAll(false);
+const hashF=location.hash.slice(1);
+if(FR.some(f=>f[0]===hashF))selFrame(hashF,true);else selFrame('f-cover',false);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(FR.some(f=>f[0]===h))selFrame(h,true)});
+}
+</script>

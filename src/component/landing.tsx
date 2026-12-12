@@ -9,8 +9,8 @@ const TAGLINE = "software developer · cagayan de oro";
 const FILL_START = 2.4, FILL_END = 5.6, HOLD_END = 5.9, REVEAL_END = 7.1;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const TONES = {
-  light: ["#ffffff", "#ffeef2", "#ffd3de", "#ffb3c6"],
-  dark: ["#8a3560", "#6a2a4b", "#4d2038", "#3a1727"],
+  light: ["#ffffff", "#e9f8ee", "#b7e4c7", "#74C69D"],
+  dark: ["#40916C", "#2D6A4F", "#1B4332", "#0E2A20"],
 };
 
 const hash = (x: number, y: number) => {
@@ -89,7 +89,7 @@ export function Landing({ onDone }: { onDone: () => void }) {
     overlayBg(true);
     const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 1000 / 20) return;
+      if (now - last < 1000 / 30) return;
       last = now;
       draw(now);
     };

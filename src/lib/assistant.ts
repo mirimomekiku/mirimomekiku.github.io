@@ -1,7 +1,8 @@
 import projects, { type ProjectInterface } from "../types/projects";
-import experience from "../types/experience";
 import education from "../types/education";
 import { stackGroups, aiStack } from "../types/stack";
+import { stories, stats, habits } from "../types/featured";
+import { CV_URL, EMAIL, GITHUB, LINKEDIN } from "./contact";
 
 export interface Action {
   label: string;
@@ -12,11 +13,7 @@ export interface Reply {
   actions?: Action[];
 }
 
-const EMAIL = "viernes.jhonlloydd@gmail.com";
-const LINKEDIN = "https://www.linkedin.com/in/jhon-lloyd-viernes/";
-const GITHUB = "https://github.com/dlord213";
 
-const current = [...experience].reverse()[0];
 const school = education[0];
 const shown = projects.filter((p) => !p.hidden);
 const list = (xs: string[]) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")}, and ${xs[xs.length - 1]}`);
@@ -91,6 +88,62 @@ const intents: Intent[] = [
     }),
   },
   {
+    keys: ["biggest win", "best work", "proudest", "highlight", "highlights", "impact", "achievement", "accomplishment", "results", "numbers", "stats", "metrics", "commits"],
+    reply: () => ({
+      text: `${stats.map((s) => `${s.value} ${s.label}`).join(", ")} between May and December 2026. The headline: ${stories[0].metric.value} ${stories[0].metric.label} in the Adaptive Library API, with tests proving the output unchanged.`,
+      actions: [{ label: "Selected work ↓", href: "#work" }],
+    }),
+  },
+  {
+    keys: ["performance", "perf", "slow", "faster", "speed", "optimize", "optimise", "optimization", "optimisation", "n+1", "queries", "query", "latency"],
+    reply: () => ({
+      text: `On the Adaptive Library API I went endpoint by endpoint: measure the query count in a test, batch or eager-load, prove the output is unchanged. A 20-book feed went from 185 queries to 29. 78 of my commits are typed perf. Limits: I measured query counts, not latency.`,
+      actions: [{ label: "Selected work ↓", href: "#work" }],
+    }),
+  },
+  {
+    keys: ["test", "tests", "testing", "quality", "tdd", "coverage", "phpunit", "pest"],
+    reply: () => ({
+      text: "Testing is part of done for me. About 30% of my AdaptiveHub web commits touch test files,. Several perf fixes shipped with a test that pins the query count.",
+      actions: [{ label: "How I work ↓", href: "#notes" }],
+    }),
+  },
+  {
+    keys: ["accessibility", "a11y", "aria", "reduced motion", "offline", "security", "hardening", "habit", "habits", "how i work", "how do you work", "how you work"],
+    reply: () => ({
+      text: `How I work, in short: ${habits.slice(0, 3).map((h) => h.title.toLowerCase()).join("; ")}. Accessibility, offline use and security count as part of done, not as separate projects.`,
+      actions: [{ label: "How I work ↓", href: "#notes" }],
+    }),
+  },
+  {
+    keys: ["ck publishing", "essentiel", "rollout", "schools deployment"],
+    reply: () => ({
+      text: "At CK Publishing, a sister company of Oronikola, I built the Essentiel school app (Flutter) and its server API. Each school runs its own server, so I wrote the mobile API v2 once and applied it to 24 school deployments: 370 raw commits folded into 35 distinct changes.",
+      actions: [{ label: "Selected work ↓", href: "#work" }],
+    }),
+  },
+  {
+    keys: ["checkpoint", "backlog", "game library", "game tracker", "expo app"],
+    reply: () => ({
+      text: "Checkpoint is my Android game library and backlog tracker, built with Expo, React Native and TypeScript. It's local-first: no account, your library stays on the phone, with one banner ad that only loads after consent. 256 commits, solo, and I designed its brand too. It's pinned first on the Work screen.",
+      actions: [{ label: "Work ↓", href: "#work" }, { label: "Brand ↓", href: "#brand" }, { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.mirimomekiku.checkpoint" }],
+    }),
+  },
+  {
+    keys: ["brand", "branding", "logo", "identity", "palette", "design system", "colours", "colors", "typography", "alitaptap", "soft glass", "save file"],
+    reply: () => ({
+      text: "I design brand identities as well as build the apps: Checkpoint (Save File, a hand of three cards), AdaptiveHub (Soft Glass) and Bigkas (Alitaptap, a firefly). The Brand screen shows each mark, palette, type and rules, and opens the full interactive brand boards right on the page.",
+      actions: [{ label: "Brand ↓", href: "#brand" }],
+    }),
+  },
+  {
+    keys: ["cv", "resume", "résumé", "download"],
+    reply: () => ({
+      text: "There's a one-page CV you can download as a PDF, and the experience ledger on the work screen has the detail.",
+      actions: [{ label: "CV (PDF) ↗", href: CV_URL }, { label: "Experience ↓", href: "#work" }],
+    }),
+  },
+  {
     keys: ["ship", "process", "workflow", "architecture", "how do you build", "how do you ship", "approach", "deploy", "monorepo", "multi-tenant"],
     reply: () => ({
       text: "From the projects here: shared-package monorepos with typed contracts, background workers and queued email for heavy lifting, school-isolated (multi-tenant) data, offline-first sync where connectivity is shaky, and Flutter or React front ends on top. Each project's notes go into detail.",
@@ -100,14 +153,14 @@ const intents: Intent[] = [
   {
     keys: ["work", "project", "projects", "portfolio", "app", "apps", "built", "made", "shipped", "showcase"],
     reply: () => ({
-      text: `There are ${shown.length} projects on this page: the AdaptiveHub family (LMS, Library, Pay, Station, Meet, Help Center), Oronikola, Whipo and educentra.ai, plus personal apps like Checkpoint, Wavvy and QuickEase. Name any of them and I'll tell you more.`,
+      text: `There are ${shown.length} projects on this page: the AdaptiveHub family (LMS, Library, Pay, Station, Meet, Help Center, Bigkas), Essentiel at CK Publishing, Oronikola, Whipo and educentra.ai, plus personal apps like Yurlungr, Checkpoint, Wavvy and QuickEase. Name any of them and I'll tell you more.`,
       actions: [{ label: "See my work ↓", href: "#work" }],
     }),
   },
   {
-    keys: ["experience", "job", "career", "resume", "cv", "company", "employ", "history", "currently", "right now", "working", "oronikola", "antimony"],
+    keys: ["experience", "job", "career", "company", "employ", "history", "currently", "right now", "working", "oronikola", "antimony"],
     reply: () => ({
-      text: `Right now: ${current.position} (${current.period}), alongside Antimony Technologies, where I work on Whipo. At Oronikola I build the Adaptive products: AdaptiveHub, Library, Pay and Station. Before that came freelance work: frontend, full-stack with AI features, and automation.`,
+      text: `Right now I work at Oronikola (the Adaptive products: AdaptiveHub, Library, Pay and Station) and at Antimony Technologies, where I work on Whipo. I also did the Essentiel school app and its server API for CK Publishing. Before that came freelance work: frontend, full-stack with AI features, and automation.`,
       actions: [{ label: "Work ↓", href: "#work" }],
     }),
   },
@@ -156,7 +209,7 @@ const intents: Intent[] = [
   },
   {
     keys: ["theme", "dark mode", "light mode", "dark", "light", "shortcut", "shortcuts", "keyboard", "navigate", "how to use"],
-    reply: () => ({ text: "Use the bar at the bottom to switch screens, or press 1 to 4 on your keyboard: work, stack, art, sound. The about me button holds the theme toggle (light and dark)." }),
+    reply: () => ({ text: "Use the bar at the bottom to switch screens, or press 1 to 6 on your keyboard: work, stack, notes, brand, art, sound. The about me button holds the theme toggle (light and dark)." }),
   },
 ];
 
@@ -166,6 +219,7 @@ const projectKeys: Record<string, string[]> = {
   "adaptivehub lms": ["lms", "adaptivehub"], "adaptive library": ["library"], "adaptivepay": ["pay", "payments"],
   "adaptive station": ["station", "rfid", "attendance"], "adaptivehub meet": ["meet"], "adaptive help center": ["help center", "support"],
   "educentra.ai": ["educentra"],
+  "essentiel mobile": ["essentiel", "ck publishing"], yurlungr: ["acp", "agent client protocol"],
 };
 const has = (q: string, key: string | RegExp) =>
   typeof key === "string" ? new RegExp(`(^|[^a-z0-9])${esc(key)}`).test(q) : key.test(q);

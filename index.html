@@ -52,13 +52,13 @@
     />
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#fff0f4" />
+    <meta name="theme-color" content="#F0FAF2" />
     <script>
       try {
         var t = localStorage.getItem("theme");
         if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = t;
-        document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#240d18" : "#fff0f4";
+        document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#081C15" : "#F0FAF2";
       } catch (e) {}
     </script>
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />

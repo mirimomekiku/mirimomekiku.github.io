@@ -3,16 +3,16 @@ import { useEffect, useRef } from "react";
 /* a smooth gradient whose glows drift in set directions */
 const THEMES = {
   light: {
-    base: "#fff0f4",
-    glows: ["255,179,198,0.95", "255,143,171,0.55", "255,179,198,0.75"],
+    base: "#F0FAF2",
+    glows: ["183,228,199,0.9", "149,213,178,0.6", "52,160,164,0.28"],
   },
   dark: {
-    base: "#240d18",
-    glows: ["120,36,70,0.85", "92,26,54,0.8", "120,36,70,0.6"],
+    base: "#081C15",
+    glows: ["27,67,50,0.8", "24,78,119,0.45", "45,106,79,0.5"],
   },
 };
 
-const GLOW_FPS = 30;
+const GLOW_FPS = 60;
 
 /* each glow travels in its own direction (viewport fractions per second) and bounces back at the edges */
 const BLOBS = [
