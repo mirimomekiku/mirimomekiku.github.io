@@ -1154,7 +1154,8 @@ html[data-intro="in"] #main .display { animation: intro-title .9s cubic-bezier(.
 @media (max-width: 900px) {
   .notes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   /* full-bleed bar: the negative margin cancels the shell's 16px side gap */
-  .notes-nav { position: sticky; top: 0; z-index: 4; margin-inline: -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .notes-nav { position: sticky; top: 0; z-index: 4; margin-inline: -16px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; background: transparent; border-bottom: 1px solid transparent; transition: background-color .25s ease, border-color .25s ease; }
+  .notes-nav.stuck { background: var(--bg); border-bottom-color: var(--line); }
   .notes-sec { scroll-margin-top: calc(68px + env(safe-area-inset-top)); }
   .notes-nav-h { display: none; }
   .notes-nav ul { display: flex; gap: 6px; border-left: 0; overflow-x: auto; scrollbar-width: none; }

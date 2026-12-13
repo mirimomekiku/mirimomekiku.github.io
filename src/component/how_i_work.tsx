@@ -13,7 +13,9 @@ const SECTIONS = [
 export function HowIWork() {
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
   const [active, setActive] = useState<string>(SECTIONS[0].id);
+  const [stuck, setStuck] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
   const all = open.size === habits.length;
 
   const toggle = (i: number) =>
@@ -23,6 +25,17 @@ export function HowIWork() {
       else next.add(i);
       return next;
     });
+
+  /* on phones the nav is see-through until it pins to the top; height is 0 while the screen is hidden */
+  useEffect(() => {
+    const check = () => {
+      const r = nav.current?.getBoundingClientRect();
+      if (r) setStuck(r.height > 0 && r.top <= 0.5);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
 
   /* the side nav follows the section nearest the top of the viewport */
   useEffect(() => {
@@ -46,7 +59,7 @@ export function HowIWork() {
 
   return (
     <div className="notes" ref={root}>
-      <nav className="notes-nav" aria-label="On this page">
+      <nav className={stuck ? "notes-nav stuck" : "notes-nav"} ref={nav} aria-label="On this page">
         <p className="notes-nav-h">On this page</p>
         <ul>
           {SECTIONS.map((s) => (
