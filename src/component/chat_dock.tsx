@@ -179,13 +179,14 @@ export function ChatDock({ open, setOpen }: { open: boolean; setOpen: (v: boolea
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about the work, stack or time…"
+              placeholder="Ask about work or stack…"
               aria-label="Ask a question"
               maxLength={200}
               autoComplete="off"
               spellCheck={false}
               enterKeyHint="send"
-              autoFocus
+              /* on touch screens, focusing would throw the keyboard over the welcome cards */
+              autoFocus={matchMedia("(pointer: fine)").matches}
             />
             <button type="submit" aria-label="Send" disabled={!input.trim() || thinking || typingId !== null}>
               <ArrowUp size={18} aria-hidden="true" />
