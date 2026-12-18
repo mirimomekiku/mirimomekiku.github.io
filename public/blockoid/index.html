@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blockoid: Pixel Block Puzzle for Android</title>
+<meta name="description" content="A cozy pixel-art block puzzle for Android. Drop blocks, chain big combos, explore colorful worlds, and collect fun skins and themes just by playing.">
+<link rel="canonical" href="https://mirimomekiku.github.io/blockoid/">
+<link rel="icon" type="image/png" href="assets/icon_tanuki.png">
+<meta name="theme-color" content="#162169">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mirimomekiku.github.io/blockoid/">
+<meta property="og:title" content="Blockoid: Pixel Block Puzzle">
+<meta property="og:description" content="A cozy pixel-art block puzzle made for quick breaks and one-more-round nights. Explore colorful worlds and unlock fun skins and themes as you play.">
+<meta property="og:image" content="https://mirimomekiku.github.io/blockoid/assets/feature_graphic_1024x500.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- Full-viewport GSAP dropping pixel-block pile background -->
+<div class="bg-drop-stage" id="bg-drop-stage" aria-hidden="true">
+  <div class="bg-drop-layer" id="bg-drop-layer"></div>
+  <div class="bg-pile-layer" id="bg-pile-layer"></div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="./" aria-label="Blockoid home">
+      <img class="app-badge px" src="assets/icon_tanuki.png" alt="Blockoid tanuki icon" width="40" height="40">
+      <img class="wordmark px" src="assets/logo_blockoid.png" alt="Blockoid" width="106" height="36">
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a class="btn sm" href="./" aria-current="page">Home</a>
+      <a class="btn sm" href="#demo-panel">Try It</a>
+      <a class="btn sm" href="#modes-panel">Modes</a>
+      <a class="btn sm" href="#screenshots-panel">Screens</a>
+      <a class="btn sm" href="#faq-panel">Q&amp;A</a>
+      <a class="btn sm" href="privacy-policy.html">Privacy</a>
+      <a class="btn sm" href="legal.html">Legal</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Pixel Night-Sky Hero -->
+  <section class="hero" aria-label="Blockoid overview">
+    <div class="hero-floaters" aria-hidden="true">
+      <span class="floater" style="left:4%;top:10%;background-image:url('assets/blocks/blocks_classic.png');background-position:0% 0%"></span>
+      <span class="floater" style="left:45%;top:7%;background-image:url('assets/blocks/blocks_candy.png');background-position:28.57% 0%"></span>
+      <span class="floater" style="left:55%;top:70%;background-image:url('assets/blocks/blocks_gem.png');background-position:57.14% 0%"></span>
+      <span class="floater" style="left:9%;top:76%;background-image:url('assets/blocks/blocks_neon.png');background-position:85.71% 0%"></span>
+      <span class="floater" style="left:91%;top:12%;background-image:url('assets/blocks/blocks_jelly.png');background-position:42.86% 0%"></span>
+      <span class="floater" style="left:87%;top:74%;background-image:url('assets/blocks/blocks_gold.png');background-position:14.28% 0%"></span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="hero-brand">
+          <img class="hero-icon px" src="assets/icon_tanuki.png" alt="Blockoid icon" width="74" height="74">
+          <img class="hero-logo px" src="assets/logo_blockoid.png" alt="Blockoid" width="328" height="112">
+        </div>
+        <h1 class="hero-tagline">DROP BLOCKS. CLEAR LINES. CHASE BIG COMBOS.</h1>
+        <p class="hero-sub">
+          A cozy pixel-art block puzzle made for quick breaks and &ldquo;just
+          one more round&rdquo; nights. Travel through colorful worlds, collect
+          cute block styles and themes as you play, and keep the combos rolling.
+        </p>
+        <div class="btns">
+          <a class="btn gold" href="https://github.com/mirimomekiku/blockoid/releases">Download</a>
+          <a class="btn mint" href="#screenshots-panel">Screenshots</a>
+          <a class="btn" href="privacy-policy.html">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-phone">
+          <img class="px" src="assets/shots/menu.png" alt="Blockoid main menu screen" width="360" height="780">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive How to Play + Mini Blockoid Sandbox -->
+  <section class="px-panel" id="demo-panel" data-reveal aria-label="How to play and interactive demo">
+    <div class="ribbon-wrap">
+      <h2 class="ribbon">
+        <span class="ribbon-star" aria-hidden="true"></span>
+        TRY IT RIGHT HERE
+        <span class="ribbon-star" aria-hidden="true"></span>
+      </h2>
+    </div>
+
+    <div class="demo-layout">
+      <div class="demo-guide">
+        <p class="demo-intro">
+          Give Blockoid a quick spin right in your browser! Drag any piece onto the mini board&mdash;or tap a piece, then tap a square to drop it.
+        </p>
+
+        <ol class="demo-steps">
+          <li>
+            <span class="step-num">01</span>
+            <div>
+              <strong>PICK A PIECE</strong>
+              <span>Grab one of the three colorful pixel shapes waiting in your tray.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <div>
+              <strong>PLACE IT ON THE BOARD</strong>
+              <span>Drop it into any open spot&mdash;a glowing outline shows when it fits.</span>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <div>
+              <strong>POP FULL LINES</strong>
+              <span>Fill any row or column from edge to edge to blast it away and chain combos!</span>
+            </div>
+          </li>
+        </ol>
+
+        <div class="demo-hud" aria-live="polite">
+          <div class="demo-stat">
+            <span class="stat-label">SCORE</span>
+            <strong class="stat-val" id="demo-score">0</strong>
+          </div>
+          <div class="demo-stat">
+            <span class="stat-label">LINES</span>
+            <strong class="stat-val" id="demo-lines">0</strong>
+          </div>
+          <div class="demo-stat">
+            <span class="stat-label">COMBO</span>
+            <strong class="stat-val" id="demo-combo">x1</strong>
+          </div>
+          <button type="button" class="btn sm gold" id="demo-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="demo-arcade">
+        <div class="demo-board-wrap">
+          <div class="demo-board" id="demo-board" role="grid" aria-label="Playable 6 by 6 Blockoid mini board"></div>
+          <div class="demo-fx-layer" id="demo-fx-layer" aria-hidden="true"></div>
+          <div class="demo-status-banner" id="demo-banner" hidden>
+            <strong id="demo-banner-title">NICE RUN!</strong>
+            <button type="button" class="btn sm gold" id="demo-banner-btn">Play Again</button>
+          </div>
+        </div>
+        <div class="demo-tray" id="demo-tray" aria-label="Available block pieces"></div>
+        <p class="demo-tip" id="demo-tip">Tip: Drag a piece onto the board, or click a piece then click a square.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 Ways to Play (Bento Pixel Layout) -->
+  <section class="px-panel" id="modes-panel" data-reveal aria-label="Game modes and features">
+    <div class="ribbon-wrap">
+      <h2 class="ribbon">
+        <span class="ribbon-star" aria-hidden="true"></span>
+        SEVEN WAYS TO PLAY
+        <span class="ribbon-star" aria-hidden="true"></span>
+      </h2>
+    </div>
+
+    <div class="modes-bento">
+      <article class="mode-card is-wide" style="--accent:#ffbe3b">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_gold.png');background-position:0% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>ADVENTURE</h3>
+          <p>Travel from sunny skies and coral reefs to cherry blossoms and neon nights. Clear fun board goals and collect stars as you go.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-wide" style="--accent:#5ce1e6">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_classic.png');background-position:14.28% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>CLASSIC</h3>
+          <p>Simple, endlessly replayable block-dropping. Beat your best score, pull off tight saves, and swap a tricky piece whenever you need a hand.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-third" style="--accent:#c77dff">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_gem.png');background-position:42.86% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>PUZZLES</h3>
+          <p>Short, clever brain-teasers that make you go &ldquo;aha!&rdquo; Fit three pieces in just the right order to wipe the board clean.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-third" style="--accent:#5be3b2">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_jelly.png');background-position:57.14% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>ZEN MODE</h3>
+          <p>Kick back and drop blocks at your own pace. No timers, no game overs&mdash;if you ever run out of room, the board gently steps back so the vibe stays chill.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-third" style="--accent:#ffda66">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_candy.png');background-position:28.57% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>DAILY CHALLENGE</h3>
+          <p>A brand-new board waiting for you every single day. Take on the same puzzle as everyone else and keep your daily streak glowing.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-wide" style="--accent:#ff6b6b">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_neon.png');background-position:71.42% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>TIME ATTACK</h3>
+          <p>Think fast and keep clearing! Every line you pop adds precious seconds back to the clock for non-stop arcade energy.</p>
+        </div>
+      </article>
+
+      <article class="mode-card is-wide" style="--accent:#ff8ad4">
+        <span class="mode-tile" style="background-image:url('assets/blocks/blocks_crystal.png');background-position:85.71% 0%" aria-hidden="true"></span>
+        <div class="mode-copy">
+          <h3>GEM RUSH</h3>
+          <p>Spot the shiny gem blocks hiding on the board and line up big clears to send your score sky-high.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="mode-perks" aria-label="Extra highlights">
+      <div class="perk">
+        <span class="perk-star" aria-hidden="true"></span>
+        <div>
+          <strong>TONS OF SKINS &amp; THEMES</strong>
+          <span>Dress up your blocks and worlds using coins you win in-game</span>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-star" aria-hidden="true"></span>
+        <div>
+          <strong>PLAY YOUR WAY</strong>
+          <span>Five languages, colour-blind block shapes &amp; cozy comfort options</span>
+        </div>
+      </div>
+      <div class="perk">
+        <span class="perk-star" aria-hidden="true"></span>
+        <div>
+          <strong>FEELS GREAT ANYWHERE</strong>
+          <span>Snappy, lightweight &amp; easy on your battery on any phone</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Game Screenshots (Interactive Pixel Arcade Showcase) -->
+  <section class="px-panel" id="screenshots-panel" data-reveal aria-label="In-game screenshots">
+    <div class="ribbon-wrap">
+      <h2 class="ribbon">
+        <span class="ribbon-star" aria-hidden="true"></span>
+        IN-GAME SCREENSHOTS
+        <span class="ribbon-star" aria-hidden="true"></span>
+      </h2>
+    </div>
+
+    <div class="shot-showcase" id="shot-showcase">
+      <div class="shot-stage-row">
+        <button type="button" class="btn sm shot-nav-btn" id="shot-prev" aria-label="Previous screenshot">&#9664;</button>
+
+        <div class="shot-carousel" id="shot-carousel" role="region" aria-label="Screenshot gallery">
+          <figure class="shot-slide is-active" data-index="0" data-title="MAIN MENU" data-desc="Pick your mood and jump right in&mdash;from quick Classic runs to a full pixel Adventure." tabindex="0" role="button" aria-label="Main Menu screenshot">
+            <img class="px" src="assets/shots/menu.png" alt="Main menu with PLAY dial and pixel cube pile" width="360" height="780">
+            <span class="shot-zoom-hint">CLICK TO ZOOM</span>
+          </figure>
+          <figure class="shot-slide is-next" data-index="1" data-title="ADVENTURE PLAY" data-desc="Break through tricky stones, scoop up shiny gems, and set off super satisfying chain clears." tabindex="0" role="button" aria-label="Adventure Play screenshot">
+            <img class="px" src="assets/shots/adventure_level.png" alt="Adventure level board with stone goal and moves" width="360" height="780" loading="lazy">
+            <span class="shot-zoom-hint">CLICK TO ZOOM</span>
+          </figure>
+          <figure class="shot-slide" data-index="2" data-title="WORLDS MAP" data-desc="Explore colorful pixel worlds one stop at a time, each with its own cozy vibe and surprises." tabindex="0" role="button" aria-label="Worlds Map screenshot">
+            <img class="px" src="assets/shots/adventure_map.png" alt="Adventure map winding through themed worlds" width="360" height="780" loading="lazy">
+            <span class="shot-zoom-hint">CLICK TO ZOOM</span>
+          </figure>
+          <figure class="shot-slide" data-index="3" data-title="SKINS &amp; THEMES" data-desc="Spend coins you earn just by playing to mix and match fun block styles and cozy backdrops." tabindex="0" role="button" aria-label="Skins and Themes screenshot">
+            <img class="px" src="assets/shots/shop.png" alt="In-game shop with block skins and themes" width="360" height="780" loading="lazy">
+            <span class="shot-zoom-hint">CLICK TO ZOOM</span>
+          </figure>
+          <figure class="shot-slide is-prev" data-index="4" data-title="QUICK CONTROLS" data-desc="Tweak music, sound effects, vibration, and comfort settings anytime without losing your spot." tabindex="0" role="button" aria-label="Quick Controls screenshot">
+            <img class="px" src="assets/shots/pause.png" alt="Pause dialog with audio and quick controls" width="360" height="780" loading="lazy">
+            <span class="shot-zoom-hint">CLICK TO ZOOM</span>
+          </figure>
+        </div>
+
+        <button type="button" class="btn sm shot-nav-btn" id="shot-next" aria-label="Next screenshot">&#9654;</button>
+      </div>
+
+      <div class="shot-caption-bar" id="shot-caption-bar" aria-live="polite">
+        <div class="shot-caption-head">
+          <span class="shot-counter" id="shot-counter">01 / 05</span>
+          <h3 class="shot-title" id="shot-title">MAIN MENU</h3>
+        </div>
+        <p class="shot-desc" id="shot-desc">Pick your mood and jump right in&mdash;from quick Classic runs to a full pixel Adventure.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="px-panel" id="faq-panel" data-reveal aria-label="Frequently asked questions">
+    <div class="ribbon-wrap">
+      <h2 class="ribbon">
+        <span class="ribbon-star" aria-hidden="true"></span>
+        QUESTIONS &amp; ANSWERS
+        <span class="ribbon-star" aria-hidden="true"></span>
+      </h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>
+          <span class="faq-q">IS BLOCKOID FREE TO PLAY?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Yep! You can download and enjoy all seven game modes for free. Every block skin and theme in the shop can be unlocked with coins you earn just by playing.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">CAN I PLAY WITHOUT AN INTERNET CONNECTION?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Totally! Classic, Adventure, Puzzles, Zen, Time Attack, Gem Rush, and the Shop all work great on flights, commutes, or anywhere without signal&mdash;no account or sign-up needed.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">HOW DO I UNLOCK NEW BLOCK SKINS AND THEMES?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Just keep playing! Clearing lines, beating Adventure goals, finishing daily missions, and keeping up your daily streak all reward you with coins&mdash;plus the shop drops fresh discounted deals every day.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">WHAT IF I JUST WANT TO RELAX WITHOUT LOSING?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Zen Mode was made for you. There&rsquo;s no timer and no game over&mdash;whenever the board fills up, it gently steps back a couple of moves so you can keep chilling at your own pace.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">HOW DO ADS AND REMOVE ADS WORK?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>You won&rsquo;t get spammed&mdash;your first few games are ad-free, and bonus reward ads (like an extra revive or coin boost) are always 100% optional. Want zero ads between games forever? A single one-time Remove Ads unlock takes care of it.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">WILL IT RUN WELL ON MY PHONE?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Yes! Blockoid is super lightweight, feels buttery-smooth on newer phones, and automatically tones things down on older devices so it stays snappy. You can also flip on Power Saver in Settings whenever you want to stretch your battery.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">DOES IT HAVE COMFORT &amp; LANGUAGE OPTIONS?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Sure does! Play in English, Filipino, Indonesian, Spanish, or Portuguese, and tailor things with colour-blind block shapes, Reduce Motion, Large Text, one-handed layout, and adjustable vibration.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">WHERE IS MY PROGRESS SAVED?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Everything stays safely on your phone with no logins or passwords to remember. If you have Android backup enabled, your device can carry your progress over when you switch phones.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">HOW DO COMBOS AND BIG SCORES WORK?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Popping multiple rows or columns in a single drop gives you a huge bonus, and clearing lines back-to-back builds up your combo streak. The longer you keep the chain alive, the bigger the score and coin payout!</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">WHAT IF I GET STUCK ON A TRICKY BOARD?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>You&rsquo;ve got backup! Classic hands you a free piece swap each run when a tray won&rsquo;t fit, Adventure lets you bring handy boosters for tough goals, and Zen Mode gently rewinds a couple of moves so the fun never stops.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">ARE THERE DAILY REWARDS, MISSIONS, AND TROPHIES?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>Yep! Drop in each day to claim rewards on your streak calendar, knock out quick daily missions for bonus coins, and collect fun trophies as you hit milestones across all seven modes.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">CAN I SHARE MY HIGH SCORES WITH FRIENDS?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>For sure! Anytime you set a new personal best or want to show off your profile and animal avatar, tap Share to generate a crisp pixel-art score card ready to send straight to your friends.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span class="faq-q">HAVE FEEDBACK, A BUG, OR A NEW SKIN IDEA?</span>
+          <span class="faq-arrow" aria-hidden="true">▸</span>
+        </summary>
+        <div class="faq-body">
+          <p>We&rsquo;d love to hear from you! Head to our GitHub page linked in the footer below to report an issue, pitch a cool block skin or world theme, or just say hi.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- Pixel Footer -->
+  <footer class="site-footer" aria-label="Footer navigation">
+    <a class="footer-brand" href="./">
+      <img class="px" src="assets/icon_tanuki.png" alt="" width="28" height="28">
+      BLOCKOID
+    </a>
+    <div class="footer-links">
+      <a href="./">HOME</a>
+      <a href="privacy-policy.html">PRIVACY POLICY</a>
+      <a href="legal.html">LEGAL &amp; LICENCES</a>
+      <a href="https://github.com/mirimomekiku/blockoid">GITHUB</a>
+      <a href="https://mirimomekiku.github.io/">MIRIMOMEKIKU</a>
+    </div>
+    <span class="footer-ver">v1.3.0 &middot; ANDROID</span>
+  </footer>
+
+</main>
+
+<!-- Screenshot Zoom Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-card">
+    <div class="lightbox-top">
+      <p class="lightbox-cap" id="lightbox-cap"></p>
+      <button type="button" class="btn sm gold" id="lightbox-close" aria-label="Close preview">CLOSE</button>
+    </div>
+    <img id="lightbox-img" class="px" src="" alt="">
+  </div>
+</div>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
