@@ -320,7 +320,7 @@ const projects: ProjectInterface[] = [
     description:
       "A music player/downloader for Android, with custom native audio effects.",
     images: [`${A}/wavvy/1.jpg`],
-    link: "https://github.com/dlord213/wavvy-flutter",
+    link: "https://github.com/mirimomekiku/wavvy-flutter",
     shot: "phone",
     tint: "linear-gradient(135deg,#E4F5D3,#BBE590)",
     stack: ["Flutter", "Dart", "Kotlin"],
@@ -344,7 +344,6 @@ const projects: ProjectInterface[] = [
     description:
       "A comprehensive, interactive music theory and utility toolset built with Flutter",
     images: [`${A}/theorypocket/1.jpeg`],
-    link: "https://github.com/dlord213/theorypocket",
     shot: "phone",
     tint: "linear-gradient(135deg,#D3F0E8,#76C8B0)",
     stack: ["Dart", "Flutter"],
@@ -356,7 +355,6 @@ const projects: ProjectInterface[] = [
     description:
       "A cross-platform peer-to-peer (P2P) file-sharing application designed for fast, local transfers between Android, Windows, and Linux devices.",
     images: [`${A}/zync/1.jpeg`],
-    link: "https://github.com/dlord213/zync",
     shot: "phone",
     tint: "linear-gradient(135deg,#CFEFEF,#52B69A)",
     stack: ["Dart", "Flutter"],
